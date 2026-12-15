@@ -1,0 +1,72 @@
+[
+  {
+    "fromProfession": "PSU Engineer (GATE-qualified)",
+    "fromBackground": "B.Tech Engineer working in a Public Sector Undertaking (ONGC, IOCL, NTPC, BHEL, PGCIL) seeking analytical tech transition",
+    "toCareerCode": "IT_DATA_SCIENCE",
+    "toCareerTitle": "Data Science",
+    "transferableSkills": "Strong engineering mathematics, GATE-level analytical rigor, operations & sensor data familiarity, structured problem solving",
+    "skillsToAcquire": "Python (Pandas, NumPy), SQL, Applied Statistics, Machine Learning (Scikit-Learn), Data Visualization, Portfolio Projects",
+    "transitionStrategy": "Leverage mathematical background to skip basics, master Python + SQL in 8 weeks, build 2 industrial/predictive analytics case studies related to energy/operations, and target Data Analyst / Data Scientist roles.",
+    "estimatedDuration": "5 - 6 Months"
+  },
+  {
+    "fromProfession": "PSU Engineer (GATE-qualified)",
+    "fromBackground": "Experienced PSU Technical Officer / Assistant Manager aiming for Product, Strategy, or Corporate Leadership",
+    "toCareerCode": "ALL_MANAGEMENT_MBA",
+    "toCareerTitle": "Management & Strategy (MBA / IIM / Product Management)",
+    "transferableSkills": "Large-scale project execution, vendor/stakeholder coordination, budgeting, operational leadership, public-sector compliance",
+    "skillsToAcquire": "CAT/XAT/GMAT Prep, Product Strategy & Metrics, Financial Modeling, Agile Delivery, Business Case Frameworks",
+    "transitionStrategy": "Target 1-year Executive MBA (IIM A PGPX / IIM B EPGP / ISB) or flagship 2-year MBA via CAT/XAT, highlighting high-responsibility PSU operations leadership.",
+    "estimatedDuration": "6 - 9 Months"
+  },
+  {
+    "fromProfession": "PSU Engineer (GATE-qualified)",
+    "fromBackground": "PSU Engineer experienced in critical infrastructure, SCADA, or IT operations moving into security",
+    "toCareerCode": "IT_CYBERSECURITY",
+    "toCareerTitle": "Cybersecurity",
+    "transferableSkills": "Critical infrastructure discipline, compliance & audit mindset, systems troubleshooting, operational risk awareness",
+    "skillsToAcquire": "Linux & Networking, OWASP Top 10, SIEM / SOC Operations, Cloud Security, CompTIA Security+ / CEH",
+    "transitionStrategy": "Build hands-on labs on TryHackMe/HackTheBox, earn Security+ or cloud security certification, and leverage critical-infrastructure background for OT/ICS Security or Enterprise SOC/Security Analyst roles.",
+    "estimatedDuration": "4 - 6 Months"
+  },
+  {
+    "fromProfession": "PSU Engineer (GATE-qualified)",
+    "fromBackground": "GATE-qualified Engineer pivoting from PSU maintenance/operations to modern cloud infrastructure",
+    "toCareerCode": "IT_DEVOPS",
+    "toCareerTitle": "DevOps Engineering",
+    "transferableSkills": "Reliability mindset, incident escalation, process automation, systems thinking",
+    "skillsToAcquire": "Linux Administration, Git, Docker, Kubernetes, AWS/GCP Cloud, Terraform, CI/CD Pipelines",
+    "transitionStrategy": "Master Linux + Docker + AWS within 3 months, automate a multi-tier cloud deployment using Terraform and GitHub Actions, and certify as AWS Solutions Architect / CKA.",
+    "estimatedDuration": "5 - 6 Months"
+  },
+  {
+    "fromProfession": "Core Engineer (Mechanical / Electrical / Civil)",
+    "fromBackground": "Graduate or working engineer from non-CS/IT engineering branch pivoting into software engineering",
+    "toCareerCode": "IT_FULL_STACK",
+    "toCareerTitle": "Full Stack Development",
+    "transferableSkills": "Engineering logic, systematic debugging, quantitative aptitude, technical documentation",
+    "skillsToAcquire": "HTML/CSS/JavaScript, React, Java Spring Boot or Node.js, SQL/PostgreSQL, Data Structures & Git",
+    "transitionStrategy": "Focus on one cohesive stack (Java + Spring Boot + React or Node + React), solve 150 core DSA problems, and ship 2 deployed full-stack applications with clean READMEs.",
+    "estimatedDuration": "6 - 8 Months"
+  },
+  {
+    "fromProfession": "Commerce / Finance Graduate",
+    "fromBackground": "B.Com, BBA, CA Inter, or Banking/Finance professional transitioning into data-driven analytics",
+    "toCareerCode": "IT_DATA_SCIENCE",
+    "toCareerTitle": "Data Science",
+    "transferableSkills": "Financial domain intuition, Excel modeling, business KPIs, numerical accuracy",
+    "skillsToAcquire": "SQL, Python (Pandas), Power BI / Tableau, Statistical Testing, Introductory Machine Learning",
+    "transitionStrategy": "Combine finance domain expertise with SQL, Power BI, and Python to target Financial Data Analyst, Risk Analytics, and Business Intelligence roles.",
+    "estimatedDuration": "4 - 6 Months"
+  },
+  {
+    "fromProfession": "Core Engineer / Software Developer",
+    "fromBackground": "Quantitative engineering or software professional pivoting to financial markets and risk modeling",
+    "toCareerCode": "ALL_QUANT_FINANCE",
+    "toCareerTitle": "Quantitative Finance & Economics",
+    "transferableSkills": "Probability, calculus, programming proficiency, algorithmic thinking",
+    "skillsToAcquire": "Stochastic Calculus basics, Financial Derivatives, Time-Series Econometrics, Python/C++ Quant Libraries",
+    "transitionStrategy": "Build backtesting and option-pricing projects in Python/C++, pursue CFA Level 1 or CQF/MFE prep, and target Quantitative Risk or FinTech Analytics roles.",
+    "estimatedDuration": "6 - 8 Months"
+  }
+]

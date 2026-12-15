@@ -1,0 +1,1860 @@
+{
+    "nodes":  [
+                  {
+                      "code":  "CLASS_10",
+                      "type":  "STAGE",
+                      "title":  "Class 10 Student",
+                      "subtitle":  "Post-10th Stream \u0026 Subject Selection",
+                      "description":  "Explore academic streams (Science Maths, Science Bio, PCMB, Commerce, Humanities) and vocational diplomas after Class 10.",
+                      "levelTag":  "CLASS_10"
+                  },
+                  {
+                      "code":  "CLASS_12",
+                      "type":  "STAGE",
+                      "title":  "Class 12 Student",
+                      "subtitle":  "Higher Education \u0026 Entrance Exams",
+                      "description":  "Select your Class 12 stream to discover eligible degrees, competitive exams, and career directions.",
+                      "levelTag":  "CLASS_12"
+                  },
+                  {
+                      "code":  "UG_STUDENT",
+                      "type":  "STAGE",
+                      "title":  "Undergraduate Student",
+                      "subtitle":  "Degree Specializations \u0026 Career Domains",
+                      "description":  "Explore engineering branches, technical career tracks, higher education (GATE/CAT), and skill roadmaps.",
+                      "levelTag":  "UG_STUDENT"
+                  },
+                  {
+                      "code":  "GRADUATE",
+                      "type":  "STAGE",
+                      "title":  "Graduate / Postgraduate",
+                      "subtitle":  "Jobs, Higher Studies \u0026 Competitive Exams",
+                      "description":  "Discover corporate roles, M.Tech/MS research, MBA programs, government jobs, and civil services.",
+                      "levelTag":  "GRADUATE"
+                  },
+                  {
+                      "code":  "WORKING_PROFESSIONAL",
+                      "type":  "STAGE",
+                      "title":  "Working Professional \u0026 Career Switcher",
+                      "subtitle":  "Lateral Transitions \u0026 Upskilling",
+                      "description":  "Leverage your existing work experience and qualifications to transition into high-growth roles.",
+                      "levelTag":  "PROFESSIONAL"
+                  },
+                  {
+                      "code":  "CLASS_12_MATH",
+                      "type":  "STREAM",
+                      "title":  "Science (Mathematics / PCM)",
+                      "subtitle":  "Physics, Chemistry, Mathematics",
+                      "description":  "Opens Engineering (B.Tech/B.E.), Defence (NDA), Architecture, Data Science, Aviation, B.Sc., BCA, and Management/Finance.",
+                      "levelTag":  "CLASS_12_MATH"
+                  },
+                  {
+                      "code":  "CLASS_12_BIO",
+                      "type":  "STREAM",
+                      "title":  "Science (Biology / PCB)",
+                      "subtitle":  "Physics, Chemistry, Biology",
+                      "description":  "Opens Medicine (MBBS/BDS), Biotechnology, Pharmacy, Bioinformatics, Genetics, and Healthcare Sciences.",
+                      "levelTag":  "CLASS_12_BIO"
+                  },
+                  {
+                      "code":  "CLASS_12_PCMB",
+                      "type":  "STREAM",
+                      "title":  "Science (Mathematics + Biology / PCMB)",
+                      "subtitle":  "Physics, Chemistry, Mathematics, Biology",
+                      "description":  "Keeps both Engineering/Tech and Medical/Biotech pathways open simultaneously.",
+                      "levelTag":  "CLASS_12_PCMB"
+                  },
+                  {
+                      "code":  "CLASS_12_COMMERCE",
+                      "type":  "STREAM",
+                      "title":  "Commerce",
+                      "subtitle":  "Accountancy, Business Studies, Economics",
+                      "description":  "Opens Chartered Accountancy (CA), Finance, Quantitative Economics, Business Analytics, B.Com, and MBA.",
+                      "levelTag":  "CLASS_12_COMMERCE"
+                  },
+                  {
+                      "code":  "CLASS_12_HUMANITIES",
+                      "type":  "STREAM",
+                      "title":  "Humanities / Arts",
+                      "subtitle":  "Political Science, History, Psychology, Economics",
+                      "description":  "Opens Law, Civil Services (UPSC), UI/UX \u0026 Design, Public Policy, Journalism, and Management.",
+                      "levelTag":  "CLASS_12_HUMANITIES"
+                  },
+                  {
+                      "code":  "VOCATIONAL_DIPLOMA",
+                      "type":  "STREAM",
+                      "title":  "Polytechnic Diploma \u0026 Vocational",
+                      "subtitle":  "3-Year Technical Diploma / ITI",
+                      "description":  "Hands-on technical training with lateral entry directly into 2nd year B.Tech or immediate technician roles.",
+                      "levelTag":  "VOCATIONAL_DIPLOMA"
+                  },
+                  {
+                      "code":  "B_TECH",
+                      "type":  "DEGREE",
+                      "title":  "B.Tech / B.E. Engineering",
+                      "subtitle":  "4-Year Engineering Degree",
+                      "description":  "Explore all 8 major B.Tech branches (CSE, IT, ECE, EE, MECH, CIVIL, CHEM, BIOTECH) and their career domains.",
+                      "levelTag":  "UG_BTECH",
+                      "linkedExamCode":  "JEE_MAIN"
+                  },
+                  {
+                      "code":  "DEGREE_IPM_MGMT",
+                      "type":  "DEGREE",
+                      "title":  "Management \u0026 Integrated MBA (IIM IPM / BBA)",
+                      "subtitle":  "IIM IPMAT, BBA + MBA via CAT/XAT",
+                      "description":  "Direct pathway into management education after Class 12 or graduation.",
+                      "levelTag":  "MANAGEMENT",
+                      "linkedCareerCode":  "ALL_MANAGEMENT_MBA",
+                      "linkedExamCode":  "CAT"
+                  },
+                  {
+                      "code":  "DEGREE_BSC",
+                      "type":  "DEGREE",
+                      "title":  "B.Sc. (CS / Mathematics / Physics / Data Science)",
+                      "subtitle":  "3-4 Year Undergraduate Science Degree",
+                      "description":  "Strong academic foundation leading to Data Science, Research, M.Sc., or competitive exams.",
+                      "levelTag":  "UG_BSC",
+                      "linkedCareerCode":  "IT_DATA_SCIENCE"
+                  },
+                  {
+                      "code":  "DEGREE_BCA",
+                      "type":  "DEGREE",
+                      "title":  "BCA (Bachelor of Computer Applications)",
+                      "subtitle":  "3-Year Applied Computing Degree",
+                      "description":  "Software development, full stack web, cloud, and MCA/tech career pathway.",
+                      "levelTag":  "UG_BCA",
+                      "linkedCareerCode":  "IT_SOFTWARE_DEV"
+                  },
+                  {
+                      "code":  "DEGREE_ECON_FINANCE",
+                      "type":  "DEGREE",
+                      "title":  "Economics \u0026 Quantitative Finance",
+                      "subtitle":  "B.A./B.Sc. Economics, FinTech \u0026 Risk",
+                      "description":  "Pathway to investment banking, risk analytics, quantitative finance, and policy.",
+                      "levelTag":  "QUANT_FINANCE",
+                      "linkedCareerCode":  "ALL_QUANT_FINANCE"
+                  },
+                  {
+                      "code":  "EXAM_JEE_MAIN",
+                      "type":  "EXAM",
+                      "title":  "JEE Main",
+                      "subtitle":  "NITs, IIITs, CFTIs \u0026 JEE Advanced Qualifier",
+                      "description":  "National entrance test for undergraduate engineering admissions across India.",
+                      "levelTag":  "CLASS_12_MATH",
+                      "linkedExamCode":  "JEE_MAIN"
+                  },
+                  {
+                      "code":  "EXAM_JEE_ADV",
+                      "type":  "EXAM",
+                      "title":  "JEE Advanced",
+                      "subtitle":  "IIT Undergraduate Entrance",
+                      "description":  "Entrance examination for B.Tech and Dual Degree programs across all IITs.",
+                      "levelTag":  "CLASS_12_MATH",
+                      "linkedExamCode":  "JEE_ADV"
+                  },
+                  {
+                      "code":  "EXAM_BITSAT",
+                      "type":  "EXAM",
+                      "title":  "BITSAT",
+                      "subtitle":  "BITS Pilani, Goa \u0026 Hyderabad",
+                      "description":  "Online entrance test for BITS campuses.",
+                      "levelTag":  "CLASS_12_MATH",
+                      "linkedExamCode":  "BITSAT"
+                  },
+                  {
+                      "code":  "EXAM_NDA",
+                      "type":  "EXAM",
+                      "title":  "NDA \u0026 NA Examination",
+                      "subtitle":  "Indian Army, Navy \u0026 Air Force Officer Entry",
+                      "description":  "Join the Indian Armed Forces as an officer right after Class 12.",
+                      "levelTag":  "CLASS_12_MATH",
+                      "linkedExamCode":  "NDA",
+                      "linkedCareerCode":  "ALL_DEFENCE_OFFICER"
+                  },
+                  {
+                      "code":  "EXAM_GATE",
+                      "type":  "EXAM",
+                      "title":  "GATE (Graduate Aptitude Test in Engineering)",
+                      "subtitle":  "M.Tech at IITs/IISc \u0026 Maharatna PSUs",
+                      "description":  "Premier exam for postgraduate engineering and PSU officer recruitment.",
+                      "levelTag":  "UG_BTECH",
+                      "linkedExamCode":  "GATE"
+                  },
+                  {
+                      "code":  "EXAM_CAT",
+                      "type":  "EXAM",
+                      "title":  "CAT (IIM Management Entrance)",
+                      "subtitle":  "MBA \u0026 Executive Management",
+                      "description":  "Gateway to IIMs and India\u0027s top business schools.",
+                      "levelTag":  "GRADUATE",
+                      "linkedExamCode":  "CAT",
+                      "linkedCareerCode":  "ALL_MANAGEMENT_MBA"
+                  },
+                  {
+                      "code":  "EXAM_XAT",
+                      "type":  "EXAM",
+                      "title":  "XAT (XLRI \u0026 Top B-Schools)",
+                      "subtitle":  "MBA / PGDM Management Entrance",
+                      "description":  "Premier management aptitude test conducted by XLRI Jamshedpur.",
+                      "levelTag":  "GRADUATE",
+                      "linkedExamCode":  "XAT",
+                      "linkedCareerCode":  "ALL_MANAGEMENT_MBA"
+                  },
+                  {
+                      "code":  "EXAM_UPSC_CSE",
+                      "type":  "EXAM",
+                      "title":  "UPSC Civil Services (IAS / IPS / IFS)",
+                      "subtitle":  "Premier Administrative \u0026 Foreign Services",
+                      "description":  "India\u0027s highest civil services examination open to graduates in any stream.",
+                      "levelTag":  "GRADUATE",
+                      "linkedExamCode":  "UPSC_CSE",
+                      "linkedCareerCode":  "ALL_CIVIL_SERVICES"
+                  },
+                  {
+                      "code":  "EXAM_SSC_CGL",
+                      "type":  "EXAM",
+                      "title":  "SSC CGL \u0026 Government Exams",
+                      "subtitle":  "Central Ministries \u0026 Group B/C Services",
+                      "description":  "Central Government officer and inspector recruitment after graduation.",
+                      "levelTag":  "GRADUATE",
+                      "linkedExamCode":  "SSC_CGL"
+                  },
+                  {
+                      "code":  "EXAM_CDS",
+                      "type":  "EXAM",
+                      "title":  "CDS (Combined Defence Services)",
+                      "subtitle":  "Graduate Officer Entry (IMA, INA, AFA, OTA)",
+                      "description":  "Commissioned officer entry into Armed Forces after graduation.",
+                      "levelTag":  "GRADUATE",
+                      "linkedExamCode":  "CDS",
+                      "linkedCareerCode":  "ALL_DEFENCE_OFFICER"
+                  },
+                  {
+                      "code":  "PROFESSIONAL_PSU",
+                      "type":  "STAGE",
+                      "title":  "PSU Engineer (GATE-Qualified) Transitions",
+                      "subtitle":  "Explore Private Tech, Management \u0026 Analytics",
+                      "description":  "Tailored transition options leveraging GATE rigor and PSU experience instead of starting from scratch.",
+                      "levelTag":  "PROFESSIONAL_PSU"
+                  },
+                  {
+                      "code":  "BRANCH_CSE",
+                      "type":  "BRANCH",
+                      "title":  "B.Tech Computer Science \u0026 Engineering (CSE)",
+                      "subtitle":  "4-Year B.Tech Specialization",
+                      "description":  "Core computing discipline focused on algorithms, systems architecture, operating systems, compilers, artificial intelligence, distributed computing, and scalable software engineering.",
+                      "levelTag":  "UG_BTECH_CSE",
+                      "linkedBranchCode":  "CSE"
+                  },
+                  {
+                      "code":  "BRANCH_IT",
+                      "type":  "BRANCH",
+                      "title":  "B.Tech Information Technology (IT)",
+                      "subtitle":  "4-Year B.Tech Specialization",
+                      "description":  "Applied software and enterprise systems branch centered on full stack web engineering, databases, cloud infrastructure, cybersecurity, data analytics, and modern software delivery.",
+                      "levelTag":  "UG_BTECH_IT",
+                      "linkedBranchCode":  "IT"
+                  },
+                  {
+                      "code":  "BRANCH_ECE",
+                      "type":  "BRANCH",
+                      "title":  "B.Tech Electronics \u0026 Communication Engineering (ECE)",
+                      "subtitle":  "4-Year B.Tech Specialization",
+                      "description":  "Bridges semiconductor hardware and digital communications, spanning VLSI chip design, embedded systems, IoT, 5G telecom networks, signal processing, and robotics.",
+                      "levelTag":  "UG_BTECH_ECE",
+                      "linkedBranchCode":  "ECE"
+                  },
+                  {
+                      "code":  "BRANCH_EE",
+                      "type":  "BRANCH",
+                      "title":  "B.Tech Electrical Engineering (EE)",
+                      "subtitle":  "4-Year B.Tech Specialization",
+                      "description":  "Focuses on electrical power generation, smart grids, power electronics, electric vehicle drivetrains, industrial control systems, and renewable energy integration.",
+                      "levelTag":  "UG_BTECH_EE",
+                      "linkedBranchCode":  "EE"
+                  },
+                  {
+                      "code":  "BRANCH_MECH",
+                      "type":  "BRANCH",
+                      "title":  "B.Tech Mechanical Engineering (MECH)",
+                      "subtitle":  "4-Year B.Tech Specialization",
+                      "description":  "Classic and modern engineering discipline covering machine design, thermodynamics, fluid mechanics, CAD/CAM, automotive/EV systems, aerospace propulsion, and robotics.",
+                      "levelTag":  "UG_BTECH_MECH",
+                      "linkedBranchCode":  "MECH"
+                  },
+                  {
+                      "code":  "BRANCH_CIVIL",
+                      "type":  "BRANCH",
+                      "title":  "B.Tech Civil Engineering (CIVIL)",
+                      "subtitle":  "4-Year B.Tech Specialization",
+                      "description":  "Designs and builds resilient infrastructure including bridges, high-rise structures, metro tunnels, smart cities, highways, water networks, and sustainable environmental systems.",
+                      "levelTag":  "UG_BTECH_CIVIL",
+                      "linkedBranchCode":  "CIVIL"
+                  },
+                  {
+                      "code":  "BRANCH_CHEM",
+                      "type":  "BRANCH",
+                      "title":  "B.Tech Chemical Engineering (CHEM)",
+                      "subtitle":  "4-Year B.Tech Specialization",
+                      "description":  "Applies chemistry, physics, and mathematics to industrial-scale process design across petrochemicals, pharmaceuticals, battery materials, polymers, and clean energy.",
+                      "levelTag":  "UG_BTECH_CHEM",
+                      "linkedBranchCode":  "CHEM"
+                  },
+                  {
+                      "code":  "BRANCH_BIOTECH",
+                      "type":  "BRANCH",
+                      "title":  "B.Tech Biotechnology (BIOTECH)",
+                      "subtitle":  "4-Year B.Tech Specialization",
+                      "description":  "Combines molecular biology, genetics, and engineering with computational data analysis to build biopharmaceuticals, genomic tools, diagnostics, and medtech solutions.",
+                      "levelTag":  "UG_BTECH_BIOTECH",
+                      "linkedBranchCode":  "BIOTECH"
+                  },
+                  {
+                      "code":  "CAREER_IT_SOFTWARE_DEV",
+                      "type":  "CAREER_FIELD",
+                      "title":  "Software Development",
+                      "subtitle":  "SOFTWARE - INR 6 - 24 LPA",
+                      "description":  "Design, build, test, and maintain reliable software applications and enterprise services using modern object-oriented programming, algorithms, and clean engineering practices.",
+                      "levelTag":  "UG_BTECH_IT,UG_BTECH_CSE,UG_BCA,GRADUATE,CLASS_12_MATH",
+                      "linkedCareerCode":  "IT_SOFTWARE_DEV"
+                  },
+                  {
+                      "code":  "CAREER_IT_FULL_STACK",
+                      "type":  "CAREER_FIELD",
+                      "title":  "Full Stack Development",
+                      "subtitle":  "SOFTWARE - INR 6 - 22 LPA",
+                      "description":  "End-to-end web application engineering spanning responsive frontend UIs, RESTful/GraphQL backend APIs, relational/NoSQL databases, and cloud deployment.",
+                      "levelTag":  "UG_BTECH_IT,UG_BTECH_CSE,UG_BCA,GRADUATE,WORKING_PROFESSIONAL",
+                      "linkedCareerCode":  "IT_FULL_STACK"
+                  },
+                  {
+                      "code":  "CAREER_IT_BACKEND",
+                      "type":  "CAREER_FIELD",
+                      "title":  "Backend Development",
+                      "subtitle":  "SOFTWARE - INR 7 - 26 LPA",
+                      "description":  "Build scalable APIs, distributed microservices, high-throughput data pipelines, authentication systems, and fault-tolerant server architectures.",
+                      "levelTag":  "UG_BTECH_IT,UG_BTECH_CSE,GRADUATE",
+                      "linkedCareerCode":  "IT_BACKEND"
+                  },
+                  {
+                      "code":  "CAREER_IT_FRONTEND",
+                      "type":  "CAREER_FIELD",
+                      "title":  "Frontend Development",
+                      "subtitle":  "SOFTWARE - INR 5 - 18 LPA",
+                      "description":  "Craft fast, accessible, interactive user interfaces and single-page web applications with modern JavaScript frameworks and state management.",
+                      "levelTag":  "UG_BTECH_IT,UG_BTECH_CSE,UG_BCA,GRADUATE",
+                      "linkedCareerCode":  "IT_FRONTEND"
+                  },
+                  {
+                      "code":  "CAREER_IT_DATA_SCIENCE",
+                      "type":  "CAREER_FIELD",
+                      "title":  "Data Science",
+                      "subtitle":  "DATA_AI - INR 8 - 25 LPA",
+                      "description":  "Transform raw data into business decisions through statistical modeling, exploratory data analysis, SQL querying, visualization, and machine learning.",
+                      "levelTag":  "UG_BTECH_IT,UG_BTECH_CSE,UG_BSC,GRADUATE,PROFESSIONAL_PSU,WORKING_PROFESSIONAL",
+                      "linkedCareerCode":  "IT_DATA_SCIENCE"
+                  },
+                  {
+                      "code":  "CAREER_IT_AI_ML",
+                      "type":  "CAREER_FIELD",
+                      "title":  "Artificial Intelligence \u0026 Machine Learning",
+                      "subtitle":  "DATA_AI - INR 10 - 32 LPA",
+                      "description":  "Build and deploy deep learning, NLP, computer vision, and generative AI/LLM systems into production with MLOps pipelines.",
+                      "levelTag":  "UG_BTECH_IT,UG_BTECH_CSE,GRADUATE,WORKING_PROFESSIONAL",
+                      "linkedCareerCode":  "IT_AI_ML"
+                  },
+                  {
+                      "code":  "CAREER_IT_CLOUD",
+                      "type":  "CAREER_FIELD",
+                      "title":  "Cloud Computing",
+                      "subtitle":  "CLOUD_SECURITY - INR 8 - 26 LPA",
+                      "description":  "Architect, migrate, and manage resilient, cost-optimized infrastructure and serverless workloads on AWS, Azure, and Google Cloud Platform.",
+                      "levelTag":  "UG_BTECH_IT,UG_BTECH_CSE,GRADUATE,PROFESSIONAL_PSU,WORKING_PROFESSIONAL",
+                      "linkedCareerCode":  "IT_CLOUD"
+                  },
+                  {
+                      "code":  "CAREER_IT_DEVOPS",
+                      "type":  "CAREER_FIELD",
+                      "title":  "DevOps Engineering",
+                      "subtitle":  "CLOUD_SECURITY - INR 8 - 28 LPA",
+                      "description":  "Automate software delivery, CI/CD pipelines, container orchestration, infrastructure-as-code, and site reliability observability.",
+                      "levelTag":  "UG_BTECH_IT,UG_BTECH_CSE,GRADUATE,PROFESSIONAL_PSU,WORKING_PROFESSIONAL",
+                      "linkedCareerCode":  "IT_DEVOPS"
+                  },
+                  {
+                      "code":  "CAREER_IT_CYBERSECURITY",
+                      "type":  "CAREER_FIELD",
+                      "title":  "Cybersecurity",
+                      "subtitle":  "CLOUD_SECURITY - INR 7 - 25 LPA",
+                      "description":  "Defend enterprise networks, cloud environments, and web applications through threat hunting, penetration testing, SOC operations, and security architecture.",
+                      "levelTag":  "UG_BTECH_IT,UG_BTECH_CSE,GRADUATE,PROFESSIONAL_PSU,WORKING_PROFESSIONAL",
+                      "linkedCareerCode":  "IT_CYBERSECURITY"
+                  },
+                  {
+                      "code":  "CAREER_IT_DBA",
+                      "type":  "CAREER_FIELD",
+                      "title":  "Database Administration",
+                      "subtitle":  "SOFTWARE - INR 6 - 19 LPA",
+                      "description":  "Design, tune, replicate, secure, and operate mission-critical relational and distributed NoSQL database clusters at scale.",
+                      "levelTag":  "UG_BTECH_IT,UG_BTECH_CSE,UG_BCA,GRADUATE",
+                      "linkedCareerCode":  "IT_DBA"
+                  },
+                  {
+                      "code":  "CAREER_IT_UI_UX",
+                      "type":  "CAREER_FIELD",
+                      "title":  "UI/UX Design",
+                      "subtitle":  "SOFTWARE - INR 5 - 18 LPA",
+                      "description":  "Research user behavior, design intuitive wireframes, build scalable design systems, and craft delightful digital product experiences.",
+                      "levelTag":  "UG_BTECH_IT,UG_BTECH_CSE,UG_BCA,GRADUATE,CLASS_12_HUMANITIES",
+                      "linkedCareerCode":  "IT_UI_UX"
+                  },
+                  {
+                      "code":  "CAREER_IT_HIGHER_ED",
+                      "type":  "CAREER_FIELD",
+                      "title":  "Higher Education \u0026 Research (M.Tech / MS / PhD)",
+                      "subtitle":  "RESEARCH - INR 12 - 30 LPA (post-M.Tech/MS)",
+                      "description":  "Deepen specialization through GATE M.Tech at IITs/IISc, MS abroad, or doctoral research in algorithms, AI, security, and distributed systems.",
+                      "levelTag":  "UG_BTECH_IT,UG_BTECH_CSE,GRADUATE",
+                      "linkedCareerCode":  "IT_HIGHER_ED"
+                  },
+                  {
+                      "code":  "CAREER_IT_GOVT_PSU",
+                      "type":  "CAREER_FIELD",
+                      "title":  "Government \u0026 PSU Tech Careers (GATE PSU / NIC / ISRO / DRDO)",
+                      "subtitle":  "GOVERNMENT - INR 10 - 18 LPA + Govt Perks",
+                      "description":  "Serve in national technology organizations and Maharatna PSUs via GATE CS, ISRO ICRB, DRDO Scientist B, NIC Scientist, and SEBI/RBI IT Officer exams.",
+                      "levelTag":  "UG_BTECH_IT,UG_BTECH_CSE,GRADUATE",
+                      "linkedCareerCode":  "IT_GOVT_PSU"
+                  },
+                  {
+                      "code":  "CAREER_CSE_SOFTWARE_ENG",
+                      "type":  "CAREER_FIELD",
+                      "title":  "Software Engineering (CSE)",
+                      "subtitle":  "SOFTWARE - INR 8 - 28 LPA",
+                      "description":  "Engineer high-scale consumer and enterprise software systems using strong foundations in algorithms, OOP, concurrency, and distributed design.",
+                      "levelTag":  "UG_BTECH_CSE,UG_BTECH_IT,GRADUATE",
+                      "linkedCareerCode":  "CSE_SOFTWARE_ENG"
+                  },
+                  {
+                      "code":  "CAREER_CSE_SYSTEMS_COMPILER",
+                      "type":  "CAREER_FIELD",
+                      "title":  "Systems \u0026 Compiler Engineering",
+                      "subtitle":  "SOFTWARE - INR 12 - 35 LPA",
+                      "description":  "Build operating system kernels, compilers, databases, virtualization layers, and low-latency performance-critical software.",
+                      "levelTag":  "UG_BTECH_CSE,GRADUATE",
+                      "linkedCareerCode":  "CSE_SYSTEMS_COMPILER"
+                  },
+                  {
+                      "code":  "CAREER_CSE_AI_ML_RESEARCH",
+                      "type":  "CAREER_FIELD",
+                      "title":  "AI \u0026 ML Research",
+                      "subtitle":  "DATA_AI - INR 14 - 40 LPA",
+                      "description":  "Advance machine learning theory and build foundation models, computer vision, reinforcement learning, and multi-modal AI architectures.",
+                      "levelTag":  "UG_BTECH_CSE,UG_BTECH_IT,GRADUATE",
+                      "linkedCareerCode":  "CSE_AI_ML_RESEARCH"
+                  },
+                  {
+                      "code":  "CAREER_CSE_PRODUCT_ENG",
+                      "type":  "CAREER_FIELD",
+                      "title":  "Competitive Programming \u0026 Product Engineering",
+                      "subtitle":  "SOFTWARE - INR 12 - 36 LPA",
+                      "description":  "Master algorithmic problem solving, low-level and high-level system design, and product architecture for top global product engineering teams.",
+                      "levelTag":  "UG_BTECH_CSE,UG_BTECH_IT,CLASS_12_MATH",
+                      "linkedCareerCode":  "CSE_PRODUCT_ENG"
+                  },
+                  {
+                      "code":  "CAREER_CSE_CYBERSECURITY",
+                      "type":  "CAREER_FIELD",
+                      "title":  "Cybersecurity \u0026 Network Defense",
+                      "subtitle":  "CLOUD_SECURITY - INR 8 - 28 LPA",
+                      "description":  "Secure low-level systems, cryptography protocols, enterprise networks, and cloud workloads against advanced persistent threats.",
+                      "levelTag":  "UG_BTECH_CSE,UG_BTECH_IT,GRADUATE",
+                      "linkedCareerCode":  "CSE_CYBERSECURITY"
+                  },
+                  {
+                      "code":  "CAREER_ECE_VLSI",
+                      "type":  "CAREER_FIELD",
+                      "title":  "VLSI \u0026 Semiconductor Design",
+                      "subtitle":  "CORE_ENGINEERING - INR 10 - 30 LPA",
+                      "description":  "Design, verify, and physically lay out ASICs, SoCs, and FPGAs powering smartphones, AI accelerators, and automotive electronics.",
+                      "levelTag":  "UG_BTECH_ECE,UG_BTECH_EE,GRADUATE",
+                      "linkedCareerCode":  "ECE_VLSI"
+                  },
+                  {
+                      "code":  "CAREER_ECE_EMBEDDED_IOT",
+                      "type":  "CAREER_FIELD",
+                      "title":  "Embedded Systems \u0026 IoT",
+                      "subtitle":  "CORE_ENGINEERING - INR 6 - 20 LPA",
+                      "description":  "Develop firmware, real-time operating system applications, and connected IoT hardware for consumer devices, industrial sensors, and EVs.",
+                      "levelTag":  "UG_BTECH_ECE,UG_BTECH_EE,GRADUATE",
+                      "linkedCareerCode":  "ECE_EMBEDDED_IOT"
+                  },
+                  {
+                      "code":  "CAREER_ECE_TELECOM_5G",
+                      "type":  "CAREER_FIELD",
+                      "title":  "Telecom \u0026 5G Networking",
+                      "subtitle":  "CORE_ENGINEERING - INR 7 - 20 LPA",
+                      "description":  "Build wireless protocols, 5G/6G RAN architectures, RF front-ends, and telecom core networks.",
+                      "levelTag":  "UG_BTECH_ECE,GRADUATE",
+                      "linkedCareerCode":  "ECE_TELECOM_5G"
+                  },
+                  {
+                      "code":  "CAREER_ECE_ROBOTICS",
+                      "type":  "CAREER_FIELD",
+                      "title":  "Robotics \u0026 Automation (ECE)",
+                      "subtitle":  "CORE_ENGINEERING - INR 7 - 22 LPA",
+                      "description":  "Integrate sensors, perception algorithms, microcontrollers, and ROS2 control stacks for autonomous robots and drones.",
+                      "levelTag":  "UG_BTECH_ECE,UG_BTECH_MECH,GRADUATE",
+                      "linkedCareerCode":  "ECE_ROBOTICS"
+                  },
+                  {
+                      "code":  "CAREER_ECE_SIGNAL_RADAR",
+                      "type":  "CAREER_FIELD",
+                      "title":  "Signal Processing \u0026 Radar Systems",
+                      "subtitle":  "RESEARCH - INR 8 - 22 LPA",
+                      "description":  "Process audio, biomedical, satellite, and radar signals for defense, aerospace (ISRO/DRDO), and speech/imaging applications.",
+                      "levelTag":  "UG_BTECH_ECE,GRADUATE",
+                      "linkedCareerCode":  "ECE_SIGNAL_RADAR"
+                  },
+                  {
+                      "code":  "CAREER_EE_POWER_SMART_GRID",
+                      "type":  "CAREER_FIELD",
+                      "title":  "Power Systems \u0026 Smart Grid",
+                      "subtitle":  "CORE_ENGINEERING - INR 6 - 18 LPA",
+                      "description":  "Plan, simulate, and modernize high-voltage transmission networks, substations, and digital smart grids.",
+                      "levelTag":  "UG_BTECH_EE,GRADUATE,PROFESSIONAL_PSU",
+                      "linkedCareerCode":  "EE_POWER_SMART_GRID"
+                  },
+                  {
+                      "code":  "CAREER_EE_EV_POWER_ELEC",
+                      "type":  "CAREER_FIELD",
+                      "title":  "Electric Vehicles (EV) \u0026 Power Electronics",
+                      "subtitle":  "CORE_ENGINEERING - INR 7 - 22 LPA",
+                      "description":  "Design motor drives, inverters, battery management systems (BMS), and fast chargers for electric mobility.",
+                      "levelTag":  "UG_BTECH_EE,UG_BTECH_ECE,GRADUATE",
+                      "linkedCareerCode":  "EE_EV_POWER_ELEC"
+                  },
+                  {
+                      "code":  "CAREER_EE_CONTROL_AUTOMATION",
+                      "type":  "CAREER_FIELD",
+                      "title":  "Control Systems \u0026 Industrial Automation",
+                      "subtitle":  "CORE_ENGINEERING - INR 5 - 16 LPA",
+                      "description":  "Design PLC/SCADA automation, feedback control loops, and smart factory instrumentation systems.",
+                      "levelTag":  "UG_BTECH_EE,UG_BTECH_ECE,GRADUATE",
+                      "linkedCareerCode":  "EE_CONTROL_AUTOMATION"
+                  },
+                  {
+                      "code":  "CAREER_EE_RENEWABLE_ENERGY",
+                      "type":  "CAREER_FIELD",
+                      "title":  "Renewable Energy Engineering",
+                      "subtitle":  "CORE_ENGINEERING - INR 5 - 17 LPA",
+                      "description":  "Engineer utility-scale solar PV, wind farms, battery energy storage systems (BESS), and hybrid microgrids.",
+                      "levelTag":  "UG_BTECH_EE,GRADUATE",
+                      "linkedCareerCode":  "EE_RENEWABLE_ENERGY"
+                  },
+                  {
+                      "code":  "CAREER_EE_PSU_IES",
+                      "type":  "CAREER_FIELD",
+                      "title":  "Core PSU \u0026 IES Electrical Engineering",
+                      "subtitle":  "GOVERNMENT - INR 10 - 19 LPA + Govt Benefits",
+                      "description":  "Enter premier central engineering services (UPSC IES) and Maharatna PSUs (NTPC, PGCIL, BHEL, IOCL) via GATE EE.",
+                      "levelTag":  "UG_BTECH_EE,GRADUATE,PROFESSIONAL_PSU",
+                      "linkedCareerCode":  "EE_PSU_IES"
+                  },
+                  {
+                      "code":  "CAREER_MECH_AUTO_EV",
+                      "type":  "CAREER_FIELD",
+                      "title":  "Automotive \u0026 EV Mechanical Design",
+                      "subtitle":  "CORE_ENGINEERING - INR 6 - 18 LPA",
+                      "description":  "Design vehicle chassis, battery enclosures, thermal cooling loops, and powertrain components for next-generation EVs and automobiles.",
+                      "levelTag":  "UG_BTECH_MECH,GRADUATE",
+                      "linkedCareerCode":  "MECH_AUTO_EV"
+                  },
+                  {
+                      "code":  "CAREER_MECH_ROBOTICS_MECHATRONICS",
+                      "type":  "CAREER_FIELD",
+                      "title":  "Robotics \u0026 Mechatronics",
+                      "subtitle":  "CORE_ENGINEERING - INR 6 - 20 LPA",
+                      "description":  "Combine precision mechanical kinematics, actuators, sensors, and control algorithms to build industrial and autonomous robots.",
+                      "levelTag":  "UG_BTECH_MECH,UG_BTECH_ECE,GRADUATE",
+                      "linkedCareerCode":  "MECH_ROBOTICS_MECHATRONICS"
+                  },
+                  {
+                      "code":  "CAREER_MECH_THERMAL_AERO",
+                      "type":  "CAREER_FIELD",
+                      "title":  "Thermal \u0026 Aerospace Engineering",
+                      "subtitle":  "CORE_ENGINEERING - INR 7 - 20 LPA",
+                      "description":  "Analyze fluid flow, aerodynamics, propulsion, and heat transfer for aircraft, space vehicles, gas turbines, and HVAC systems.",
+                      "levelTag":  "UG_BTECH_MECH,GRADUATE",
+                      "linkedCareerCode":  "MECH_THERMAL_AERO"
+                  },
+                  {
+                      "code":  "CAREER_MECH_CAD_CAM",
+                      "type":  "CAREER_FIELD",
+                      "title":  "CAD/CAM \u0026 Smart Manufacturing",
+                      "subtitle":  "CORE_ENGINEERING - INR 5 - 15 LPA",
+                      "description":  "Drive precision 3D product modeling, CNC machining, additive manufacturing (3D printing), and Industry 4.0 digital twins.",
+                      "levelTag":  "UG_BTECH_MECH,GRADUATE",
+                      "linkedCareerCode":  "MECH_CAD_CAM"
+                  },
+                  {
+                      "code":  "CAREER_MECH_OPS_SUPPLY_CHAIN",
+                      "type":  "CAREER_FIELD",
+                      "title":  "Operations \u0026 Supply Chain Management",
+                      "subtitle":  "MANAGEMENT - INR 7 - 22 LPA",
+                      "description":  "Optimize manufacturing plants, global logistics networks, procurement, inventory analytics, and lean operations.",
+                      "levelTag":  "UG_BTECH_MECH,GRADUATE,WORKING_PROFESSIONAL",
+                      "linkedCareerCode":  "MECH_OPS_SUPPLY_CHAIN"
+                  },
+                  {
+                      "code":  "CAREER_CIVIL_STRUCTURAL",
+                      "type":  "CAREER_FIELD",
+                      "title":  "Structural Engineering",
+                      "subtitle":  "CORE_ENGINEERING - INR 5 - 17 LPA",
+                      "description":  "Design earthquake-resistant high-rise buildings, long-span bridges, flyovers, and industrial steel/concrete structures.",
+                      "levelTag":  "UG_BTECH_CIVIL,GRADUATE",
+                      "linkedCareerCode":  "CIVIL_STRUCTURAL"
+                  },
+                  {
+                      "code":  "CAREER_CIVIL_URBAN_SMART_CITIES",
+                      "type":  "CAREER_FIELD",
+                      "title":  "Urban Planning \u0026 Smart Cities",
+                      "subtitle":  "CORE_ENGINEERING - INR 5 - 15 LPA",
+                      "description":  "Plan sustainable transit-oriented cities, GIS-mapped infrastructure, smart mobility corridors, and resilient civic utilities.",
+                      "levelTag":  "UG_BTECH_CIVIL,GRADUATE",
+                      "linkedCareerCode":  "CIVIL_URBAN_SMART_CITIES"
+                  },
+                  {
+                      "code":  "CAREER_CIVIL_GEOTECH_TUNNEL",
+                      "type":  "CAREER_FIELD",
+                      "title":  "Geotechnical \u0026 Tunnel Engineering",
+                      "subtitle":  "CORE_ENGINEERING - INR 6 - 18 LPA",
+                      "description":  "Investigate soil/rock mechanics and engineer deep foundations, metro tunnels, hydroelectric caverns, and slope stabilization.",
+                      "levelTag":  "UG_BTECH_CIVIL,GRADUATE",
+                      "linkedCareerCode":  "CIVIL_GEOTECH_TUNNEL"
+                  },
+                  {
+                      "code":  "CAREER_CIVIL_CONSTRUCTION_PM",
+                      "type":  "CAREER_FIELD",
+                      "title":  "Construction Project Management",
+                      "subtitle":  "MANAGEMENT - INR 6 - 20 LPA",
+                      "description":  "Lead scheduling, cost estimation, BIM coordination, contracts, and site execution for mega infrastructure projects.",
+                      "levelTag":  "UG_BTECH_CIVIL,GRADUATE,WORKING_PROFESSIONAL",
+                      "linkedCareerCode":  "CIVIL_CONSTRUCTION_PM"
+                  },
+                  {
+                      "code":  "CAREER_CIVIL_ENV_WATER",
+                      "type":  "CAREER_FIELD",
+                      "title":  "Environmental \u0026 Water Resources Engineering",
+                      "subtitle":  "CORE_ENGINEERING - INR 5 - 15 LPA",
+                      "description":  "Design water treatment plants, urban drainage, river basin hydrology models, and climate-resilient environmental systems.",
+                      "levelTag":  "UG_BTECH_CIVIL,UG_BTECH_CHEM,GRADUATE",
+                      "linkedCareerCode":  "CIVIL_ENV_WATER"
+                  },
+                  {
+                      "code":  "CAREER_CIVIL_IES_PSU",
+                      "type":  "CAREER_FIELD",
+                      "title":  "Core IES \u0026 PSU Civil Engineering",
+                      "subtitle":  "GOVERNMENT - INR 10 - 18 LPA + Govt Perks",
+                      "description":  "Serve in central engineering cadres (UPSC IES - CPWD, IRSE, MES) and infrastructure PSUs (NHAI, NBCC, RITES, ONGC) via GATE CE.",
+                      "levelTag":  "UG_BTECH_CIVIL,GRADUATE,PROFESSIONAL_PSU",
+                      "linkedCareerCode":  "CIVIL_IES_PSU"
+                  },
+                  {
+                      "code":  "CAREER_CHEM_PROCESS_PETRO",
+                      "type":  "CAREER_FIELD",
+                      "title":  "Process \u0026 Petrochemical Engineering",
+                      "subtitle":  "CORE_ENGINEERING - INR 7 - 20 LPA",
+                      "description":  "Design, simulate, and optimize large-scale refining, petrochemical, and chemical manufacturing plants.",
+                      "levelTag":  "UG_BTECH_CHEM,GRADUATE,PROFESSIONAL_PSU",
+                      "linkedCareerCode":  "CHEM_PROCESS_PETRO"
+                  },
+                  {
+                      "code":  "CAREER_CHEM_PHARMA_SPECIALTY",
+                      "type":  "CAREER_FIELD",
+                      "title":  "Pharmaceuticals \u0026 Specialty Chemicals",
+                      "subtitle":  "CORE_ENGINEERING - INR 5 - 16 LPA",
+                      "description":  "Scale up API synthesis, specialty polymers, and fine chemical formulations with strict cGMP quality compliance.",
+                      "levelTag":  "UG_BTECH_CHEM,UG_BTECH_BIOTECH,GRADUATE",
+                      "linkedCareerCode":  "CHEM_PHARMA_SPECIALTY"
+                  },
+                  {
+                      "code":  "CAREER_CHEM_BATTERY_CLEAN",
+                      "type":  "CAREER_FIELD",
+                      "title":  "Battery Materials \u0026 Clean Energy",
+                      "subtitle":  "RESEARCH - INR 7 - 20 LPA",
+                      "description":  "Develop lithium-ion/sodium-ion battery chemistries, green hydrogen electrolyzers, carbon capture, and sustainable fuels.",
+                      "levelTag":  "UG_BTECH_CHEM,UG_BTECH_EE,GRADUATE",
+                      "linkedCareerCode":  "CHEM_BATTERY_CLEAN"
+                  },
+                  {
+                      "code":  "CAREER_CHEM_SAFETY_ENV",
+                      "type":  "CAREER_FIELD",
+                      "title":  "Process Safety \u0026 Environmental Engineering",
+                      "subtitle":  "CORE_ENGINEERING - INR 6 - 17 LPA",
+                      "description":  "Conduct HAZOP risk assessments, industrial safety engineering, emissions control, and plant sustainability audits.",
+                      "levelTag":  "UG_BTECH_CHEM,GRADUATE",
+                      "linkedCareerCode":  "CHEM_SAFETY_ENV"
+                  },
+                  {
+                      "code":  "CAREER_BIOTECH_BIOINFORMATICS",
+                      "type":  "CAREER_FIELD",
+                      "title":  "Bioinformatics \u0026 Computational Biology",
+                      "subtitle":  "DATA_AI - INR 6 - 18 LPA",
+                      "description":  "Apply Python, R, statistical genomics, and AI protein modeling to analyze DNA/RNA sequencing data and accelerate drug discovery.",
+                      "levelTag":  "UG_BTECH_BIOTECH,UG_BTECH_CSE,GRADUATE",
+                      "linkedCareerCode":  "BIOTECH_BIOINFORMATICS"
+                  },
+                  {
+                      "code":  "CAREER_BIOTECH_BIOPROCESS_GENETIC",
+                      "type":  "CAREER_FIELD",
+                      "title":  "Bioprocessing \u0026 Genetic Engineering",
+                      "subtitle":  "CORE_ENGINEERING - INR 5 - 15 LPA",
+                      "description":  "Design upstream fermentation bioreactors, downstream protein purification, and CRISPR/recombinant biologics manufacturing.",
+                      "levelTag":  "UG_BTECH_BIOTECH,GRADUATE",
+                      "linkedCareerCode":  "BIOTECH_BIOPROCESS_GENETIC"
+                  },
+                  {
+                      "code":  "CAREER_BIOTECH_CLINICAL_REG",
+                      "type":  "CAREER_FIELD",
+                      "title":  "Clinical Research \u0026 Regulatory Affairs",
+                      "subtitle":  "MANAGEMENT - INR 5 - 16 LPA",
+                      "description":  "Manage clinical trials, pharmacovigilance, medical writing, and CDSCO/USFDA regulatory submissions for new therapeutics.",
+                      "levelTag":  "UG_BTECH_BIOTECH,GRADUATE",
+                      "linkedCareerCode":  "BIOTECH_CLINICAL_REG"
+                  },
+                  {
+                      "code":  "CAREER_BIOTECH_MEDTECH_ANALYTICS",
+                      "type":  "CAREER_FIELD",
+                      "title":  "MedTech \u0026 Healthcare Analytics",
+                      "subtitle":  "DATA_AI - INR 6 - 18 LPA",
+                      "description":  "Build clinical analytics dashboards, diagnostic AI workflows, and medical device product validations for modern healthcare.",
+                      "levelTag":  "UG_BTECH_BIOTECH,UG_BTECH_IT,GRADUATE",
+                      "linkedCareerCode":  "BIOTECH_MEDTECH_ANALYTICS"
+                  },
+                  {
+                      "code":  "CAREER_ALL_MANAGEMENT_MBA",
+                      "type":  "CAREER_FIELD",
+                      "title":  "Management \u0026 Strategy (MBA / IIM / Product Management)",
+                      "subtitle":  "MANAGEMENT - INR 14 - 35+ LPA (Top B-Schools)",
+                      "description":  "Build business leadership, product strategy, finance, consulting, and general management careers via IPM (Class 12) or MBA at IIMs/XLRI (CAT/XAT).",
+                      "levelTag":  "CLASS_12_MATH,CLASS_12_COMMERCE,UG_BTECH_IT,UG_BTECH_CSE,GRADUATE,PROFESSIONAL_PSU,WORKING_PROFESSIONAL",
+                      "linkedCareerCode":  "ALL_MANAGEMENT_MBA"
+                  },
+                  {
+                      "code":  "CAREER_ALL_CIVIL_SERVICES",
+                      "type":  "CAREER_FIELD",
+                      "title":  "Civil Services \u0026 Public Administration (IAS / IPS / IFS)",
+                      "subtitle":  "GOVERNMENT - Pay Level 10 - 18 + Govt Housing \u0026 Perks",
+                      "description":  "Serve in India\u0027s highest administrative, diplomatic, and central governance roles through the UPSC Civil Services Examination.",
+                      "levelTag":  "CLASS_12_HUMANITIES,CLASS_12_MATH,GRADUATE,UG_BTECH_IT,UG_BTECH_CSE,WORKING_PROFESSIONAL",
+                      "linkedCareerCode":  "ALL_CIVIL_SERVICES"
+                  },
+                  {
+                      "code":  "CAREER_ALL_DEFENCE_OFFICER",
+                      "type":  "CAREER_FIELD",
+                      "title":  "Defence Officer (Indian Army / Navy / Air Force)",
+                      "subtitle":  "DEFENCE - INR 10 - 18 LPA + Defence Allowances \u0026 Perks",
+                      "description":  "Lead soldiers, naval fleets, or fighter squadrons as a commissioned officer via NDA (after Class 12) or CDS / AFCAT / Technical Entries (after graduation).",
+                      "levelTag":  "CLASS_12_MATH,CLASS_12_PCMB,CLASS_12_HUMANITIES,GRADUATE",
+                      "linkedCareerCode":  "ALL_DEFENCE_OFFICER"
+                  },
+                  {
+                      "code":  "CAREER_ALL_QUANT_FINANCE",
+                      "type":  "CAREER_FIELD",
+                      "title":  "Quantitative Finance \u0026 Economics",
+                      "subtitle":  "MANAGEMENT - INR 12 - 38 LPA",
+                      "description":  "Apply probability, stochastic calculus, Python, and financial econometrics to algorithmic trading, risk modeling, and investment banking.",
+                      "levelTag":  "CLASS_12_MATH,CLASS_12_COMMERCE,UG_BTECH_CSE,UG_BTECH_IT,GRADUATE,WORKING_PROFESSIONAL",
+                      "linkedCareerCode":  "ALL_QUANT_FINANCE"
+                  }
+              ],
+    "edges":  [
+                  {
+                      "fromCode":  "CLASS_10",
+                      "toCode":  "CLASS_12_MATH",
+                      "relationLabel":  "Choose Science (Maths)",
+                      "displayOrder":  1
+                  },
+                  {
+                      "fromCode":  "CLASS_10",
+                      "toCode":  "CLASS_12_BIO",
+                      "relationLabel":  "Choose Science (Biology)",
+                      "displayOrder":  2
+                  },
+                  {
+                      "fromCode":  "CLASS_10",
+                      "toCode":  "CLASS_12_PCMB",
+                      "relationLabel":  "Choose Science (Maths + Bio)",
+                      "displayOrder":  3
+                  },
+                  {
+                      "fromCode":  "CLASS_10",
+                      "toCode":  "CLASS_12_COMMERCE",
+                      "relationLabel":  "Choose Commerce",
+                      "displayOrder":  4
+                  },
+                  {
+                      "fromCode":  "CLASS_10",
+                      "toCode":  "CLASS_12_HUMANITIES",
+                      "relationLabel":  "Choose Humanities / Arts",
+                      "displayOrder":  5
+                  },
+                  {
+                      "fromCode":  "CLASS_10",
+                      "toCode":  "VOCATIONAL_DIPLOMA",
+                      "relationLabel":  "Explore Polytechnic / Vocational",
+                      "displayOrder":  6
+                  },
+                  {
+                      "fromCode":  "CLASS_12",
+                      "toCode":  "CLASS_12_MATH",
+                      "relationLabel":  "Choose Science (Maths)",
+                      "displayOrder":  1
+                  },
+                  {
+                      "fromCode":  "CLASS_12",
+                      "toCode":  "CLASS_12_BIO",
+                      "relationLabel":  "Choose Science (Biology)",
+                      "displayOrder":  2
+                  },
+                  {
+                      "fromCode":  "CLASS_12",
+                      "toCode":  "CLASS_12_PCMB",
+                      "relationLabel":  "Choose Science (Maths + Bio)",
+                      "displayOrder":  3
+                  },
+                  {
+                      "fromCode":  "CLASS_12",
+                      "toCode":  "CLASS_12_COMMERCE",
+                      "relationLabel":  "Choose Commerce",
+                      "displayOrder":  4
+                  },
+                  {
+                      "fromCode":  "CLASS_12",
+                      "toCode":  "CLASS_12_HUMANITIES",
+                      "relationLabel":  "Choose Humanities / Arts",
+                      "displayOrder":  5
+                  },
+                  {
+                      "fromCode":  "CLASS_12_MATH",
+                      "toCode":  "B_TECH",
+                      "relationLabel":  "Pursue Engineering (B.Tech)",
+                      "displayOrder":  1
+                  },
+                  {
+                      "fromCode":  "CLASS_12_MATH",
+                      "toCode":  "EXAM_JEE_MAIN",
+                      "relationLabel":  "Prepare for JEE Main",
+                      "displayOrder":  2
+                  },
+                  {
+                      "fromCode":  "CLASS_12_MATH",
+                      "toCode":  "EXAM_JEE_ADV",
+                      "relationLabel":  "Target IITs via JEE Advanced",
+                      "displayOrder":  3
+                  },
+                  {
+                      "fromCode":  "CLASS_12_MATH",
+                      "toCode":  "EXAM_BITSAT",
+                      "relationLabel":  "Target BITS Pilani via BITSAT",
+                      "displayOrder":  4
+                  },
+                  {
+                      "fromCode":  "CLASS_12_MATH",
+                      "toCode":  "DEGREE_IPM_MGMT",
+                      "relationLabel":  "Management / IIM Pathway",
+                      "displayOrder":  5
+                  },
+                  {
+                      "fromCode":  "CLASS_12_MATH",
+                      "toCode":  "EXAM_NDA",
+                      "relationLabel":  "Join Defence Services (NDA)",
+                      "displayOrder":  6
+                  },
+                  {
+                      "fromCode":  "CLASS_12_MATH",
+                      "toCode":  "DEGREE_BSC",
+                      "relationLabel":  "Pursue B.Sc. Programs",
+                      "displayOrder":  7
+                  },
+                  {
+                      "fromCode":  "CLASS_12_MATH",
+                      "toCode":  "DEGREE_BCA",
+                      "relationLabel":  "Pursue BCA \u0026 Computing",
+                      "displayOrder":  8
+                  },
+                  {
+                      "fromCode":  "CLASS_12_MATH",
+                      "toCode":  "DEGREE_ECON_FINANCE",
+                      "relationLabel":  "Economics \u0026 Quant Finance",
+                      "displayOrder":  9
+                  },
+                  {
+                      "fromCode":  "CLASS_12_MATH",
+                      "toCode":  "EXAM_SSC_CGL",
+                      "relationLabel":  "Explore Govt Exams Path",
+                      "displayOrder":  10
+                  },
+                  {
+                      "fromCode":  "CLASS_12_BIO",
+                      "toCode":  "BRANCH_BIOTECH",
+                      "relationLabel":  "B.Tech Biotechnology",
+                      "displayOrder":  1
+                  },
+                  {
+                      "fromCode":  "CLASS_12_BIO",
+                      "toCode":  "CAREER_BIOTECH_BIOINFORMATICS",
+                      "relationLabel":  "Bioinformatics \u0026 Genomics",
+                      "displayOrder":  2
+                  },
+                  {
+                      "fromCode":  "CLASS_12_BIO",
+                      "toCode":  "CAREER_BIOTECH_CLINICAL_REG",
+                      "relationLabel":  "Clinical Research",
+                      "displayOrder":  3
+                  },
+                  {
+                      "fromCode":  "CLASS_12_BIO",
+                      "toCode":  "CAREER_BIOTECH_MEDTECH_ANALYTICS",
+                      "relationLabel":  "MedTech \u0026 Healthcare Analytics",
+                      "displayOrder":  4
+                  },
+                  {
+                      "fromCode":  "CLASS_12_PCMB",
+                      "toCode":  "B_TECH",
+                      "relationLabel":  "Engineering (B.Tech)",
+                      "displayOrder":  1
+                  },
+                  {
+                      "fromCode":  "CLASS_12_PCMB",
+                      "toCode":  "BRANCH_BIOTECH",
+                      "relationLabel":  "B.Tech Biotechnology",
+                      "displayOrder":  2
+                  },
+                  {
+                      "fromCode":  "CLASS_12_PCMB",
+                      "toCode":  "EXAM_NDA",
+                      "relationLabel":  "Defence Services (NDA)",
+                      "displayOrder":  3
+                  },
+                  {
+                      "fromCode":  "CLASS_12_PCMB",
+                      "toCode":  "DEGREE_BSC",
+                      "relationLabel":  "B.Sc. Programs",
+                      "displayOrder":  4
+                  },
+                  {
+                      "fromCode":  "CLASS_12_COMMERCE",
+                      "toCode":  "DEGREE_IPM_MGMT",
+                      "relationLabel":  "Management \u0026 MBA Track",
+                      "displayOrder":  1
+                  },
+                  {
+                      "fromCode":  "CLASS_12_COMMERCE",
+                      "toCode":  "DEGREE_ECON_FINANCE",
+                      "relationLabel":  "Quantitative Finance \u0026 Economics",
+                      "displayOrder":  2
+                  },
+                  {
+                      "fromCode":  "CLASS_12_COMMERCE",
+                      "toCode":  "CAREER_IT_DATA_SCIENCE",
+                      "relationLabel":  "Business \u0026 Data Analytics",
+                      "displayOrder":  3
+                  },
+                  {
+                      "fromCode":  "CLASS_12_COMMERCE",
+                      "toCode":  "EXAM_SSC_CGL",
+                      "relationLabel":  "Government \u0026 Regulatory Exams",
+                      "displayOrder":  4
+                  },
+                  {
+                      "fromCode":  "CLASS_12_HUMANITIES",
+                      "toCode":  "EXAM_UPSC_CSE",
+                      "relationLabel":  "Civil Services (IAS/IPS/IFS)",
+                      "displayOrder":  1
+                  },
+                  {
+                      "fromCode":  "CLASS_12_HUMANITIES",
+                      "toCode":  "CAREER_IT_UI_UX",
+                      "relationLabel":  "UI/UX \u0026 Product Design",
+                      "displayOrder":  2
+                  },
+                  {
+                      "fromCode":  "CLASS_12_HUMANITIES",
+                      "toCode":  "DEGREE_IPM_MGMT",
+                      "relationLabel":  "Management \u0026 Strategy",
+                      "displayOrder":  3
+                  },
+                  {
+                      "fromCode":  "CLASS_12_HUMANITIES",
+                      "toCode":  "EXAM_NDA",
+                      "relationLabel":  "Defence Officer Entry",
+                      "displayOrder":  4
+                  },
+                  {
+                      "fromCode":  "VOCATIONAL_DIPLOMA",
+                      "toCode":  "B_TECH",
+                      "relationLabel":  "Lateral Entry to B.Tech",
+                      "displayOrder":  1
+                  },
+                  {
+                      "fromCode":  "VOCATIONAL_DIPLOMA",
+                      "toCode":  "CAREER_MECH_CAD_CAM",
+                      "relationLabel":  "CAD/CAM \u0026 Manufacturing",
+                      "displayOrder":  2
+                  },
+                  {
+                      "fromCode":  "VOCATIONAL_DIPLOMA",
+                      "toCode":  "CAREER_EE_CONTROL_AUTOMATION",
+                      "relationLabel":  "Industrial PLC Automation",
+                      "displayOrder":  3
+                  },
+                  {
+                      "fromCode":  "VOCATIONAL_DIPLOMA",
+                      "toCode":  "CAREER_IT_SOFTWARE_DEV",
+                      "relationLabel":  "Software Development",
+                      "displayOrder":  4
+                  },
+                  {
+                      "fromCode":  "B_TECH",
+                      "toCode":  "BRANCH_CSE",
+                      "relationLabel":  "Specialize in CSE",
+                      "displayOrder":  1
+                  },
+                  {
+                      "fromCode":  "UG_STUDENT",
+                      "toCode":  "BRANCH_CSE",
+                      "relationLabel":  "Explore CSE",
+                      "displayOrder":  1
+                  },
+                  {
+                      "fromCode":  "B_TECH",
+                      "toCode":  "BRANCH_IT",
+                      "relationLabel":  "Specialize in IT",
+                      "displayOrder":  2
+                  },
+                  {
+                      "fromCode":  "UG_STUDENT",
+                      "toCode":  "BRANCH_IT",
+                      "relationLabel":  "Explore IT",
+                      "displayOrder":  2
+                  },
+                  {
+                      "fromCode":  "B_TECH",
+                      "toCode":  "BRANCH_ECE",
+                      "relationLabel":  "Specialize in ECE",
+                      "displayOrder":  3
+                  },
+                  {
+                      "fromCode":  "UG_STUDENT",
+                      "toCode":  "BRANCH_ECE",
+                      "relationLabel":  "Explore ECE",
+                      "displayOrder":  3
+                  },
+                  {
+                      "fromCode":  "B_TECH",
+                      "toCode":  "BRANCH_EE",
+                      "relationLabel":  "Specialize in EE",
+                      "displayOrder":  4
+                  },
+                  {
+                      "fromCode":  "UG_STUDENT",
+                      "toCode":  "BRANCH_EE",
+                      "relationLabel":  "Explore EE",
+                      "displayOrder":  4
+                  },
+                  {
+                      "fromCode":  "B_TECH",
+                      "toCode":  "BRANCH_MECH",
+                      "relationLabel":  "Specialize in MECH",
+                      "displayOrder":  5
+                  },
+                  {
+                      "fromCode":  "UG_STUDENT",
+                      "toCode":  "BRANCH_MECH",
+                      "relationLabel":  "Explore MECH",
+                      "displayOrder":  5
+                  },
+                  {
+                      "fromCode":  "B_TECH",
+                      "toCode":  "BRANCH_CIVIL",
+                      "relationLabel":  "Specialize in CIVIL",
+                      "displayOrder":  6
+                  },
+                  {
+                      "fromCode":  "UG_STUDENT",
+                      "toCode":  "BRANCH_CIVIL",
+                      "relationLabel":  "Explore CIVIL",
+                      "displayOrder":  6
+                  },
+                  {
+                      "fromCode":  "B_TECH",
+                      "toCode":  "BRANCH_CHEM",
+                      "relationLabel":  "Specialize in CHEM",
+                      "displayOrder":  7
+                  },
+                  {
+                      "fromCode":  "UG_STUDENT",
+                      "toCode":  "BRANCH_CHEM",
+                      "relationLabel":  "Explore CHEM",
+                      "displayOrder":  7
+                  },
+                  {
+                      "fromCode":  "B_TECH",
+                      "toCode":  "BRANCH_BIOTECH",
+                      "relationLabel":  "Specialize in BIOTECH",
+                      "displayOrder":  8
+                  },
+                  {
+                      "fromCode":  "UG_STUDENT",
+                      "toCode":  "BRANCH_BIOTECH",
+                      "relationLabel":  "Explore BIOTECH",
+                      "displayOrder":  8
+                  },
+                  {
+                      "fromCode":  "BRANCH_CSE",
+                      "toCode":  "CAREER_CSE_SOFTWARE_ENG",
+                      "relationLabel":  "Explore Career Domain",
+                      "displayOrder":  1
+                  },
+                  {
+                      "fromCode":  "BRANCH_CSE",
+                      "toCode":  "CAREER_CSE_SYSTEMS_COMPILER",
+                      "relationLabel":  "Explore Career Domain",
+                      "displayOrder":  2
+                  },
+                  {
+                      "fromCode":  "BRANCH_CSE",
+                      "toCode":  "CAREER_CSE_AI_ML_RESEARCH",
+                      "relationLabel":  "Explore Career Domain",
+                      "displayOrder":  3
+                  },
+                  {
+                      "fromCode":  "BRANCH_CSE",
+                      "toCode":  "CAREER_CSE_PRODUCT_ENG",
+                      "relationLabel":  "Explore Career Domain",
+                      "displayOrder":  4
+                  },
+                  {
+                      "fromCode":  "BRANCH_CSE",
+                      "toCode":  "CAREER_CSE_CYBERSECURITY",
+                      "relationLabel":  "Explore Career Domain",
+                      "displayOrder":  5
+                  },
+                  {
+                      "fromCode":  "BRANCH_CSE",
+                      "toCode":  "EXAM_JEE_MAIN",
+                      "relationLabel":  "Relevant Entrance Exam",
+                      "displayOrder":  6
+                  },
+                  {
+                      "fromCode":  "BRANCH_CSE",
+                      "toCode":  "EXAM_JEE_ADV",
+                      "relationLabel":  "Relevant Entrance Exam",
+                      "displayOrder":  7
+                  },
+                  {
+                      "fromCode":  "BRANCH_CSE",
+                      "toCode":  "EXAM_BITSAT",
+                      "relationLabel":  "Relevant Entrance Exam",
+                      "displayOrder":  8
+                  },
+                  {
+                      "fromCode":  "BRANCH_CSE",
+                      "toCode":  "EXAM_GATE",
+                      "relationLabel":  "Relevant Entrance Exam",
+                      "displayOrder":  9
+                  },
+                  {
+                      "fromCode":  "BRANCH_CSE",
+                      "toCode":  "EXAM_CAT",
+                      "relationLabel":  "Relevant Entrance Exam",
+                      "displayOrder":  10
+                  },
+                  {
+                      "fromCode":  "BRANCH_IT",
+                      "toCode":  "CAREER_IT_SOFTWARE_DEV",
+                      "relationLabel":  "Explore Career Domain",
+                      "displayOrder":  1
+                  },
+                  {
+                      "fromCode":  "BRANCH_IT",
+                      "toCode":  "CAREER_IT_FULL_STACK",
+                      "relationLabel":  "Explore Career Domain",
+                      "displayOrder":  2
+                  },
+                  {
+                      "fromCode":  "BRANCH_IT",
+                      "toCode":  "CAREER_IT_BACKEND",
+                      "relationLabel":  "Explore Career Domain",
+                      "displayOrder":  3
+                  },
+                  {
+                      "fromCode":  "BRANCH_IT",
+                      "toCode":  "CAREER_IT_FRONTEND",
+                      "relationLabel":  "Explore Career Domain",
+                      "displayOrder":  4
+                  },
+                  {
+                      "fromCode":  "BRANCH_IT",
+                      "toCode":  "CAREER_IT_DATA_SCIENCE",
+                      "relationLabel":  "Explore Career Domain",
+                      "displayOrder":  5
+                  },
+                  {
+                      "fromCode":  "BRANCH_IT",
+                      "toCode":  "CAREER_IT_AI_ML",
+                      "relationLabel":  "Explore Career Domain",
+                      "displayOrder":  6
+                  },
+                  {
+                      "fromCode":  "BRANCH_IT",
+                      "toCode":  "CAREER_IT_CLOUD",
+                      "relationLabel":  "Explore Career Domain",
+                      "displayOrder":  7
+                  },
+                  {
+                      "fromCode":  "BRANCH_IT",
+                      "toCode":  "CAREER_IT_DEVOPS",
+                      "relationLabel":  "Explore Career Domain",
+                      "displayOrder":  8
+                  },
+                  {
+                      "fromCode":  "BRANCH_IT",
+                      "toCode":  "CAREER_IT_CYBERSECURITY",
+                      "relationLabel":  "Explore Career Domain",
+                      "displayOrder":  9
+                  },
+                  {
+                      "fromCode":  "BRANCH_IT",
+                      "toCode":  "CAREER_IT_DBA",
+                      "relationLabel":  "Explore Career Domain",
+                      "displayOrder":  10
+                  },
+                  {
+                      "fromCode":  "BRANCH_IT",
+                      "toCode":  "CAREER_IT_UI_UX",
+                      "relationLabel":  "Explore Career Domain",
+                      "displayOrder":  11
+                  },
+                  {
+                      "fromCode":  "BRANCH_IT",
+                      "toCode":  "CAREER_IT_HIGHER_ED",
+                      "relationLabel":  "Explore Career Domain",
+                      "displayOrder":  12
+                  },
+                  {
+                      "fromCode":  "BRANCH_IT",
+                      "toCode":  "CAREER_IT_GOVT_PSU",
+                      "relationLabel":  "Explore Career Domain",
+                      "displayOrder":  13
+                  },
+                  {
+                      "fromCode":  "BRANCH_IT",
+                      "toCode":  "EXAM_JEE_MAIN",
+                      "relationLabel":  "Relevant Entrance Exam",
+                      "displayOrder":  14
+                  },
+                  {
+                      "fromCode":  "BRANCH_IT",
+                      "toCode":  "EXAM_JEE_ADV",
+                      "relationLabel":  "Relevant Entrance Exam",
+                      "displayOrder":  15
+                  },
+                  {
+                      "fromCode":  "BRANCH_IT",
+                      "toCode":  "EXAM_BITSAT",
+                      "relationLabel":  "Relevant Entrance Exam",
+                      "displayOrder":  16
+                  },
+                  {
+                      "fromCode":  "BRANCH_IT",
+                      "toCode":  "EXAM_GATE",
+                      "relationLabel":  "Relevant Entrance Exam",
+                      "displayOrder":  17
+                  },
+                  {
+                      "fromCode":  "BRANCH_IT",
+                      "toCode":  "EXAM_CAT",
+                      "relationLabel":  "Relevant Entrance Exam",
+                      "displayOrder":  18
+                  },
+                  {
+                      "fromCode":  "BRANCH_IT",
+                      "toCode":  "EXAM_UPSC_CSE",
+                      "relationLabel":  "Relevant Entrance Exam",
+                      "displayOrder":  19
+                  },
+                  {
+                      "fromCode":  "BRANCH_ECE",
+                      "toCode":  "CAREER_ECE_VLSI",
+                      "relationLabel":  "Explore Career Domain",
+                      "displayOrder":  1
+                  },
+                  {
+                      "fromCode":  "BRANCH_ECE",
+                      "toCode":  "CAREER_ECE_EMBEDDED_IOT",
+                      "relationLabel":  "Explore Career Domain",
+                      "displayOrder":  2
+                  },
+                  {
+                      "fromCode":  "BRANCH_ECE",
+                      "toCode":  "CAREER_ECE_TELECOM_5G",
+                      "relationLabel":  "Explore Career Domain",
+                      "displayOrder":  3
+                  },
+                  {
+                      "fromCode":  "BRANCH_ECE",
+                      "toCode":  "CAREER_ECE_ROBOTICS",
+                      "relationLabel":  "Explore Career Domain",
+                      "displayOrder":  4
+                  },
+                  {
+                      "fromCode":  "BRANCH_ECE",
+                      "toCode":  "CAREER_ECE_SIGNAL_RADAR",
+                      "relationLabel":  "Explore Career Domain",
+                      "displayOrder":  5
+                  },
+                  {
+                      "fromCode":  "BRANCH_ECE",
+                      "toCode":  "EXAM_JEE_MAIN",
+                      "relationLabel":  "Relevant Entrance Exam",
+                      "displayOrder":  6
+                  },
+                  {
+                      "fromCode":  "BRANCH_ECE",
+                      "toCode":  "EXAM_JEE_ADV",
+                      "relationLabel":  "Relevant Entrance Exam",
+                      "displayOrder":  7
+                  },
+                  {
+                      "fromCode":  "BRANCH_ECE",
+                      "toCode":  "EXAM_BITSAT",
+                      "relationLabel":  "Relevant Entrance Exam",
+                      "displayOrder":  8
+                  },
+                  {
+                      "fromCode":  "BRANCH_ECE",
+                      "toCode":  "EXAM_GATE",
+                      "relationLabel":  "Relevant Entrance Exam",
+                      "displayOrder":  9
+                  },
+                  {
+                      "fromCode":  "BRANCH_ECE",
+                      "toCode":  "EXAM_UPSC_CSE",
+                      "relationLabel":  "Relevant Entrance Exam",
+                      "displayOrder":  10
+                  },
+                  {
+                      "fromCode":  "BRANCH_EE",
+                      "toCode":  "CAREER_EE_POWER_SMART_GRID",
+                      "relationLabel":  "Explore Career Domain",
+                      "displayOrder":  1
+                  },
+                  {
+                      "fromCode":  "BRANCH_EE",
+                      "toCode":  "CAREER_EE_EV_POWER_ELEC",
+                      "relationLabel":  "Explore Career Domain",
+                      "displayOrder":  2
+                  },
+                  {
+                      "fromCode":  "BRANCH_EE",
+                      "toCode":  "CAREER_EE_CONTROL_AUTOMATION",
+                      "relationLabel":  "Explore Career Domain",
+                      "displayOrder":  3
+                  },
+                  {
+                      "fromCode":  "BRANCH_EE",
+                      "toCode":  "CAREER_EE_RENEWABLE_ENERGY",
+                      "relationLabel":  "Explore Career Domain",
+                      "displayOrder":  4
+                  },
+                  {
+                      "fromCode":  "BRANCH_EE",
+                      "toCode":  "CAREER_EE_PSU_IES",
+                      "relationLabel":  "Explore Career Domain",
+                      "displayOrder":  5
+                  },
+                  {
+                      "fromCode":  "BRANCH_EE",
+                      "toCode":  "EXAM_JEE_MAIN",
+                      "relationLabel":  "Relevant Entrance Exam",
+                      "displayOrder":  6
+                  },
+                  {
+                      "fromCode":  "BRANCH_EE",
+                      "toCode":  "EXAM_JEE_ADV",
+                      "relationLabel":  "Relevant Entrance Exam",
+                      "displayOrder":  7
+                  },
+                  {
+                      "fromCode":  "BRANCH_EE",
+                      "toCode":  "EXAM_BITSAT",
+                      "relationLabel":  "Relevant Entrance Exam",
+                      "displayOrder":  8
+                  },
+                  {
+                      "fromCode":  "BRANCH_EE",
+                      "toCode":  "EXAM_GATE",
+                      "relationLabel":  "Relevant Entrance Exam",
+                      "displayOrder":  9
+                  },
+                  {
+                      "fromCode":  "BRANCH_EE",
+                      "toCode":  "EXAM_UPSC_CSE",
+                      "relationLabel":  "Relevant Entrance Exam",
+                      "displayOrder":  10
+                  },
+                  {
+                      "fromCode":  "BRANCH_MECH",
+                      "toCode":  "CAREER_MECH_AUTO_EV",
+                      "relationLabel":  "Explore Career Domain",
+                      "displayOrder":  1
+                  },
+                  {
+                      "fromCode":  "BRANCH_MECH",
+                      "toCode":  "CAREER_MECH_ROBOTICS_MECHATRONICS",
+                      "relationLabel":  "Explore Career Domain",
+                      "displayOrder":  2
+                  },
+                  {
+                      "fromCode":  "BRANCH_MECH",
+                      "toCode":  "CAREER_MECH_THERMAL_AERO",
+                      "relationLabel":  "Explore Career Domain",
+                      "displayOrder":  3
+                  },
+                  {
+                      "fromCode":  "BRANCH_MECH",
+                      "toCode":  "CAREER_MECH_CAD_CAM",
+                      "relationLabel":  "Explore Career Domain",
+                      "displayOrder":  4
+                  },
+                  {
+                      "fromCode":  "BRANCH_MECH",
+                      "toCode":  "CAREER_MECH_OPS_SUPPLY_CHAIN",
+                      "relationLabel":  "Explore Career Domain",
+                      "displayOrder":  5
+                  },
+                  {
+                      "fromCode":  "BRANCH_MECH",
+                      "toCode":  "EXAM_JEE_MAIN",
+                      "relationLabel":  "Relevant Entrance Exam",
+                      "displayOrder":  6
+                  },
+                  {
+                      "fromCode":  "BRANCH_MECH",
+                      "toCode":  "EXAM_JEE_ADV",
+                      "relationLabel":  "Relevant Entrance Exam",
+                      "displayOrder":  7
+                  },
+                  {
+                      "fromCode":  "BRANCH_MECH",
+                      "toCode":  "EXAM_BITSAT",
+                      "relationLabel":  "Relevant Entrance Exam",
+                      "displayOrder":  8
+                  },
+                  {
+                      "fromCode":  "BRANCH_MECH",
+                      "toCode":  "EXAM_GATE",
+                      "relationLabel":  "Relevant Entrance Exam",
+                      "displayOrder":  9
+                  },
+                  {
+                      "fromCode":  "BRANCH_MECH",
+                      "toCode":  "EXAM_CAT",
+                      "relationLabel":  "Relevant Entrance Exam",
+                      "displayOrder":  10
+                  },
+                  {
+                      "fromCode":  "BRANCH_CIVIL",
+                      "toCode":  "CAREER_CIVIL_STRUCTURAL",
+                      "relationLabel":  "Explore Career Domain",
+                      "displayOrder":  1
+                  },
+                  {
+                      "fromCode":  "BRANCH_CIVIL",
+                      "toCode":  "CAREER_CIVIL_URBAN_SMART_CITIES",
+                      "relationLabel":  "Explore Career Domain",
+                      "displayOrder":  2
+                  },
+                  {
+                      "fromCode":  "BRANCH_CIVIL",
+                      "toCode":  "CAREER_CIVIL_GEOTECH_TUNNEL",
+                      "relationLabel":  "Explore Career Domain",
+                      "displayOrder":  3
+                  },
+                  {
+                      "fromCode":  "BRANCH_CIVIL",
+                      "toCode":  "CAREER_CIVIL_CONSTRUCTION_PM",
+                      "relationLabel":  "Explore Career Domain",
+                      "displayOrder":  4
+                  },
+                  {
+                      "fromCode":  "BRANCH_CIVIL",
+                      "toCode":  "CAREER_CIVIL_ENV_WATER",
+                      "relationLabel":  "Explore Career Domain",
+                      "displayOrder":  5
+                  },
+                  {
+                      "fromCode":  "BRANCH_CIVIL",
+                      "toCode":  "CAREER_CIVIL_IES_PSU",
+                      "relationLabel":  "Explore Career Domain",
+                      "displayOrder":  6
+                  },
+                  {
+                      "fromCode":  "BRANCH_CIVIL",
+                      "toCode":  "EXAM_JEE_MAIN",
+                      "relationLabel":  "Relevant Entrance Exam",
+                      "displayOrder":  7
+                  },
+                  {
+                      "fromCode":  "BRANCH_CIVIL",
+                      "toCode":  "EXAM_JEE_ADV",
+                      "relationLabel":  "Relevant Entrance Exam",
+                      "displayOrder":  8
+                  },
+                  {
+                      "fromCode":  "BRANCH_CIVIL",
+                      "toCode":  "EXAM_BITSAT",
+                      "relationLabel":  "Relevant Entrance Exam",
+                      "displayOrder":  9
+                  },
+                  {
+                      "fromCode":  "BRANCH_CIVIL",
+                      "toCode":  "EXAM_GATE",
+                      "relationLabel":  "Relevant Entrance Exam",
+                      "displayOrder":  10
+                  },
+                  {
+                      "fromCode":  "BRANCH_CIVIL",
+                      "toCode":  "EXAM_UPSC_CSE",
+                      "relationLabel":  "Relevant Entrance Exam",
+                      "displayOrder":  11
+                  },
+                  {
+                      "fromCode":  "BRANCH_CHEM",
+                      "toCode":  "CAREER_CHEM_PROCESS_PETRO",
+                      "relationLabel":  "Explore Career Domain",
+                      "displayOrder":  1
+                  },
+                  {
+                      "fromCode":  "BRANCH_CHEM",
+                      "toCode":  "CAREER_CHEM_PHARMA_SPECIALTY",
+                      "relationLabel":  "Explore Career Domain",
+                      "displayOrder":  2
+                  },
+                  {
+                      "fromCode":  "BRANCH_CHEM",
+                      "toCode":  "CAREER_CHEM_BATTERY_CLEAN",
+                      "relationLabel":  "Explore Career Domain",
+                      "displayOrder":  3
+                  },
+                  {
+                      "fromCode":  "BRANCH_CHEM",
+                      "toCode":  "CAREER_CHEM_SAFETY_ENV",
+                      "relationLabel":  "Explore Career Domain",
+                      "displayOrder":  4
+                  },
+                  {
+                      "fromCode":  "BRANCH_CHEM",
+                      "toCode":  "EXAM_JEE_MAIN",
+                      "relationLabel":  "Relevant Entrance Exam",
+                      "displayOrder":  5
+                  },
+                  {
+                      "fromCode":  "BRANCH_CHEM",
+                      "toCode":  "EXAM_JEE_ADV",
+                      "relationLabel":  "Relevant Entrance Exam",
+                      "displayOrder":  6
+                  },
+                  {
+                      "fromCode":  "BRANCH_CHEM",
+                      "toCode":  "EXAM_BITSAT",
+                      "relationLabel":  "Relevant Entrance Exam",
+                      "displayOrder":  7
+                  },
+                  {
+                      "fromCode":  "BRANCH_CHEM",
+                      "toCode":  "EXAM_GATE",
+                      "relationLabel":  "Relevant Entrance Exam",
+                      "displayOrder":  8
+                  },
+                  {
+                      "fromCode":  "BRANCH_CHEM",
+                      "toCode":  "EXAM_CAT",
+                      "relationLabel":  "Relevant Entrance Exam",
+                      "displayOrder":  9
+                  },
+                  {
+                      "fromCode":  "BRANCH_BIOTECH",
+                      "toCode":  "CAREER_BIOTECH_BIOINFORMATICS",
+                      "relationLabel":  "Explore Career Domain",
+                      "displayOrder":  1
+                  },
+                  {
+                      "fromCode":  "BRANCH_BIOTECH",
+                      "toCode":  "CAREER_BIOTECH_BIOPROCESS_GENETIC",
+                      "relationLabel":  "Explore Career Domain",
+                      "displayOrder":  2
+                  },
+                  {
+                      "fromCode":  "BRANCH_BIOTECH",
+                      "toCode":  "CAREER_BIOTECH_CLINICAL_REG",
+                      "relationLabel":  "Explore Career Domain",
+                      "displayOrder":  3
+                  },
+                  {
+                      "fromCode":  "BRANCH_BIOTECH",
+                      "toCode":  "CAREER_BIOTECH_MEDTECH_ANALYTICS",
+                      "relationLabel":  "Explore Career Domain",
+                      "displayOrder":  4
+                  },
+                  {
+                      "fromCode":  "BRANCH_BIOTECH",
+                      "toCode":  "EXAM_JEE_MAIN",
+                      "relationLabel":  "Relevant Entrance Exam",
+                      "displayOrder":  5
+                  },
+                  {
+                      "fromCode":  "BRANCH_BIOTECH",
+                      "toCode":  "EXAM_JEE_ADV",
+                      "relationLabel":  "Relevant Entrance Exam",
+                      "displayOrder":  6
+                  },
+                  {
+                      "fromCode":  "BRANCH_BIOTECH",
+                      "toCode":  "EXAM_BITSAT",
+                      "relationLabel":  "Relevant Entrance Exam",
+                      "displayOrder":  7
+                  },
+                  {
+                      "fromCode":  "BRANCH_BIOTECH",
+                      "toCode":  "EXAM_GATE",
+                      "relationLabel":  "Relevant Entrance Exam",
+                      "displayOrder":  8
+                  },
+                  {
+                      "fromCode":  "BRANCH_BIOTECH",
+                      "toCode":  "EXAM_CAT",
+                      "relationLabel":  "Relevant Entrance Exam",
+                      "displayOrder":  9
+                  },
+                  {
+                      "fromCode":  "GRADUATE",
+                      "toCode":  "EXAM_GATE",
+                      "relationLabel":  "M.Tech / PSU via GATE",
+                      "displayOrder":  1
+                  },
+                  {
+                      "fromCode":  "GRADUATE",
+                      "toCode":  "EXAM_CAT",
+                      "relationLabel":  "MBA / IIMs via CAT",
+                      "displayOrder":  2
+                  },
+                  {
+                      "fromCode":  "GRADUATE",
+                      "toCode":  "EXAM_XAT",
+                      "relationLabel":  "XLRI \u0026 Management via XAT",
+                      "displayOrder":  3
+                  },
+                  {
+                      "fromCode":  "GRADUATE",
+                      "toCode":  "EXAM_UPSC_CSE",
+                      "relationLabel":  "Civil Services (UPSC CSE)",
+                      "displayOrder":  4
+                  },
+                  {
+                      "fromCode":  "GRADUATE",
+                      "toCode":  "EXAM_SSC_CGL",
+                      "relationLabel":  "Central Govt (SSC CGL)",
+                      "displayOrder":  5
+                  },
+                  {
+                      "fromCode":  "GRADUATE",
+                      "toCode":  "EXAM_CDS",
+                      "relationLabel":  "Defence Officer (CDS)",
+                      "displayOrder":  6
+                  },
+                  {
+                      "fromCode":  "GRADUATE",
+                      "toCode":  "CAREER_IT_DATA_SCIENCE",
+                      "relationLabel":  "Data Science Career",
+                      "displayOrder":  7
+                  },
+                  {
+                      "fromCode":  "GRADUATE",
+                      "toCode":  "CAREER_IT_FULL_STACK",
+                      "relationLabel":  "Full Stack Development",
+                      "displayOrder":  8
+                  },
+                  {
+                      "fromCode":  "GRADUATE",
+                      "toCode":  "CAREER_ALL_MANAGEMENT_MBA",
+                      "relationLabel":  "Management \u0026 Product",
+                      "displayOrder":  9
+                  },
+                  {
+                      "fromCode":  "WORKING_PROFESSIONAL",
+                      "toCode":  "PROFESSIONAL_PSU",
+                      "relationLabel":  "PSU Engineer Transition Tracks",
+                      "displayOrder":  1
+                  },
+                  {
+                      "fromCode":  "WORKING_PROFESSIONAL",
+                      "toCode":  "CAREER_IT_DATA_SCIENCE",
+                      "relationLabel":  "Transition to Data Science",
+                      "displayOrder":  2
+                  },
+                  {
+                      "fromCode":  "WORKING_PROFESSIONAL",
+                      "toCode":  "CAREER_ALL_MANAGEMENT_MBA",
+                      "relationLabel":  "Transition to Management / MBA",
+                      "displayOrder":  3
+                  },
+                  {
+                      "fromCode":  "WORKING_PROFESSIONAL",
+                      "toCode":  "CAREER_IT_CYBERSECURITY",
+                      "relationLabel":  "Transition to Cybersecurity",
+                      "displayOrder":  4
+                  },
+                  {
+                      "fromCode":  "WORKING_PROFESSIONAL",
+                      "toCode":  "CAREER_IT_DEVOPS",
+                      "relationLabel":  "Transition to Cloud \u0026 DevOps",
+                      "displayOrder":  5
+                  },
+                  {
+                      "fromCode":  "WORKING_PROFESSIONAL",
+                      "toCode":  "CAREER_IT_FULL_STACK",
+                      "relationLabel":  "Transition to Full Stack Dev",
+                      "displayOrder":  6
+                  },
+                  {
+                      "fromCode":  "WORKING_PROFESSIONAL",
+                      "toCode":  "EXAM_CAT",
+                      "relationLabel":  "Executive / 2-Year MBA via CAT",
+                      "displayOrder":  7
+                  },
+                  {
+                      "fromCode":  "PROFESSIONAL_PSU",
+                      "toCode":  "CAREER_IT_DATA_SCIENCE",
+                      "relationLabel":  "Transition to Data Science",
+                      "displayOrder":  1
+                  },
+                  {
+                      "fromCode":  "PROFESSIONAL_PSU",
+                      "toCode":  "CAREER_ALL_MANAGEMENT_MBA",
+                      "relationLabel":  "Transition to Management / MBA",
+                      "displayOrder":  2
+                  },
+                  {
+                      "fromCode":  "PROFESSIONAL_PSU",
+                      "toCode":  "CAREER_IT_CYBERSECURITY",
+                      "relationLabel":  "Transition to Cybersecurity",
+                      "displayOrder":  3
+                  },
+                  {
+                      "fromCode":  "PROFESSIONAL_PSU",
+                      "toCode":  "CAREER_IT_DEVOPS",
+                      "relationLabel":  "Transition to Cloud \u0026 DevOps",
+                      "displayOrder":  4
+                  },
+                  {
+                      "fromCode":  "PROFESSIONAL_PSU",
+                      "toCode":  "CAREER_IT_FULL_STACK",
+                      "relationLabel":  "Transition to Full Stack Dev",
+                      "displayOrder":  5
+                  },
+                  {
+                      "fromCode":  "PROFESSIONAL_PSU",
+                      "toCode":  "EXAM_CAT",
+                      "relationLabel":  "Executive / 2-Year MBA via CAT",
+                      "displayOrder":  6
+                  },
+                  {
+                      "fromCode":  "DEGREE_BSC",
+                      "toCode":  "CAREER_IT_DATA_SCIENCE",
+                      "relationLabel":  "Data Science \u0026 Analytics",
+                      "displayOrder":  1
+                  },
+                  {
+                      "fromCode":  "DEGREE_BSC",
+                      "toCode":  "CAREER_IT_AI_ML",
+                      "relationLabel":  "AI \u0026 Machine Learning",
+                      "displayOrder":  2
+                  },
+                  {
+                      "fromCode":  "DEGREE_BSC",
+                      "toCode":  "EXAM_CAT",
+                      "relationLabel":  "MBA via CAT",
+                      "displayOrder":  3
+                  },
+                  {
+                      "fromCode":  "DEGREE_BSC",
+                      "toCode":  "EXAM_UPSC_CSE",
+                      "relationLabel":  "Civil Services (UPSC)",
+                      "displayOrder":  4
+                  },
+                  {
+                      "fromCode":  "DEGREE_BCA",
+                      "toCode":  "CAREER_IT_SOFTWARE_DEV",
+                      "relationLabel":  "Software Development",
+                      "displayOrder":  1
+                  },
+                  {
+                      "fromCode":  "DEGREE_BCA",
+                      "toCode":  "CAREER_IT_FULL_STACK",
+                      "relationLabel":  "Full Stack Development",
+                      "displayOrder":  2
+                  },
+                  {
+                      "fromCode":  "DEGREE_BCA",
+                      "toCode":  "CAREER_IT_CLOUD",
+                      "relationLabel":  "Cloud Computing",
+                      "displayOrder":  3
+                  },
+                  {
+                      "fromCode":  "DEGREE_BCA",
+                      "toCode":  "CAREER_IT_UI_UX",
+                      "relationLabel":  "UI/UX Design",
+                      "displayOrder":  4
+                  },
+                  {
+                      "fromCode":  "DEGREE_IPM_MGMT",
+                      "toCode":  "CAREER_ALL_MANAGEMENT_MBA",
+                      "relationLabel":  "Management \u0026 Strategy",
+                      "displayOrder":  1
+                  },
+                  {
+                      "fromCode":  "DEGREE_IPM_MGMT",
+                      "toCode":  "EXAM_CAT",
+                      "relationLabel":  "CAT / IIM Pathway",
+                      "displayOrder":  2
+                  },
+                  {
+                      "fromCode":  "DEGREE_IPM_MGMT",
+                      "toCode":  "EXAM_XAT",
+                      "relationLabel":  "XAT / XLRI Pathway",
+                      "displayOrder":  3
+                  },
+                  {
+                      "fromCode":  "DEGREE_ECON_FINANCE",
+                      "toCode":  "CAREER_ALL_QUANT_FINANCE",
+                      "relationLabel":  "Quantitative Finance",
+                      "displayOrder":  1
+                  },
+                  {
+                      "fromCode":  "DEGREE_ECON_FINANCE",
+                      "toCode":  "CAREER_IT_DATA_SCIENCE",
+                      "relationLabel":  "Financial Data Science",
+                      "displayOrder":  2
+                  },
+                  {
+                      "fromCode":  "DEGREE_ECON_FINANCE",
+                      "toCode":  "EXAM_CAT",
+                      "relationLabel":  "Finance MBA via CAT",
+                      "displayOrder":  3
+                  }
+              ]
+}

@@ -1,0 +1,182 @@
+[
+  {
+    "name": "Indian Institute of Technology (IIT) Bombay",
+    "location": "Mumbai, Maharashtra",
+    "coursesOffered": "B.Tech CSE, B.Tech EE, B.Tech MECH, B.Tech CHEM, B.Tech CIVIL, M.Tech, Ph.D.",
+    "acceptedExams": "JEE_ADV, GATE",
+    "admissionRequirements": "Top rank in JEE Advanced after qualifying JEE Main with Class 12 (PCM) eligibility; GATE score for M.Tech.",
+    "approximateFees": "INR 2.3L per year (B.Tech); tuition waivers available by income category",
+    "placementHighlights": "Median package INR 19–24 LPA across B.Tech; strong core, quant, AI, and global tech placements.",
+    "officialUrl": "https://www.iitb.ac.in"
+  },
+  {
+    "name": "Indian Institute of Technology (IIT) Delhi",
+    "location": "New Delhi",
+    "coursesOffered": "B.Tech CSE, B.Tech EE, B.Tech MECH, B.Tech CHEM, B.Tech CIVIL, B.Tech BIOTECH, M.Tech, MBA",
+    "acceptedExams": "JEE_ADV, GATE, CAT",
+    "admissionRequirements": "JEE Advanced rank via JoSAA for B.Tech; GATE for M.Tech; CAT for DMS MBA.",
+    "approximateFees": "INR 2.2L - 2.4L per year (B.Tech)",
+    "placementHighlights": "Median package INR 18–23 LPA; strong startup ecosystem (FITT) and product/consulting recruiters.",
+    "officialUrl": "https://home.iitd.ac.in"
+  },
+  {
+    "name": "Indian Institute of Technology (IIT) Madras",
+    "location": "Chennai, Tamil Nadu",
+    "coursesOffered": "B.Tech CSE, B.Tech EE, B.Tech MECH, B.Tech CHEM, B.Tech CIVIL, B.S. Data Science, M.Tech, MBA",
+    "acceptedExams": "JEE_ADV, GATE, CAT",
+    "admissionRequirements": "JEE Advanced rank for B.Tech; GATE for M.Tech; CAT for DoMS MBA.",
+    "approximateFees": "INR 2.1L - 2.3L per year (B.Tech)",
+    "placementHighlights": "Top-ranked NIRF engineering institute; median B.Tech package INR 18–22 LPA with deep research labs.",
+    "officialUrl": "https://www.iitm.ac.in"
+  },
+  {
+    "name": "Indian Institute of Technology (IIT) Kanpur",
+    "location": "Kanpur, Uttar Pradesh",
+    "coursesOffered": "B.Tech CSE, B.Tech EE, B.Tech MECH, B.Tech CHEM, B.Tech CIVIL, B.S. Economics, M.Tech, MBA",
+    "acceptedExams": "JEE_ADV, GATE, CAT",
+    "admissionRequirements": "JEE Advanced rank via JoSAA for B.Tech/B.S.; GATE for M.Tech; CAT for MBA.",
+    "approximateFees": "INR 2.2L per year (B.Tech)",
+    "placementHighlights": "Renowned for Computer Science, Quantitative Finance, Cybersecurity (C3iHub), and Aerospace.",
+    "officialUrl": "https://www.iitk.ac.in"
+  },
+  {
+    "name": "Indian Institute of Technology (IIT) Kharagpur",
+    "location": "Kharagpur, West Bengal",
+    "coursesOffered": "B.Tech CSE, B.Tech ECE, B.Tech EE, B.Tech MECH, B.Tech CIVIL, B.Tech CHEM, B.Tech BIOTECH, M.Tech, MBA",
+    "acceptedExams": "JEE_ADV, GATE, CAT",
+    "admissionRequirements": "JEE Advanced rank via JoSAA for B.Tech; GATE for M.Tech; CAT for VGSoM MBA.",
+    "approximateFees": "INR 2.2L per year (B.Tech)",
+    "placementHighlights": "Largest IIT campus with broad branch options and strong placements across software, VLSI, and core.",
+    "officialUrl": "https://www.iitkgp.ac.in"
+  },
+  {
+    "name": "National Institute of Technology (NIT) Tiruchirappalli",
+    "location": "Tiruchirappalli, Tamil Nadu",
+    "coursesOffered": "B.Tech CSE, B.Tech ECE, B.Tech EE, B.Tech MECH, B.Tech CIVIL, B.Tech CHEM, M.Tech, MBA",
+    "acceptedExams": "JEE_MAIN, GATE, CAT",
+    "admissionRequirements": "JEE Main rank via JoSAA/CSAB counselling with Class 12 PCM eligibility.",
+    "approximateFees": "INR 1.6L - 1.8L per year (B.Tech)",
+    "placementHighlights": "Top-ranked NIT; median CSE/ECE packages INR 16–22 LPA with strong PSU and software hiring.",
+    "officialUrl": "https://www.nitt.edu"
+  },
+  {
+    "name": "National Institute of Technology Karnataka (NITK) Surathkal",
+    "location": "Mangaluru, Karnataka",
+    "coursesOffered": "B.Tech CSE, B.Tech IT, B.Tech ECE, B.Tech EE, B.Tech MECH, B.Tech CIVIL, B.Tech CHEM, M.Tech",
+    "acceptedExams": "JEE_MAIN, GATE",
+    "admissionRequirements": "JEE Main rank via JoSAA/CSAB for B.Tech; GATE via CCMT for M.Tech.",
+    "approximateFees": "INR 1.6L - 1.8L per year (B.Tech)",
+    "placementHighlights": "Strong CSE/IT placements (median ~INR 18 LPA) and proximity to Bengaluru tech ecosystem.",
+    "officialUrl": "https://www.nitk.ac.in"
+  },
+  {
+    "name": "National Institute of Technology (NIT) Warangal",
+    "location": "Warangal, Telangana",
+    "coursesOffered": "B.Tech CSE, B.Tech ECE, B.Tech EE, B.Tech MECH, B.Tech CIVIL, B.Tech CHEM, B.Tech BIOTECH, M.Tech",
+    "acceptedExams": "JEE_MAIN, GATE",
+    "admissionRequirements": "JEE Main rank via JoSAA/CSAB for B.Tech; GATE via CCMT for M.Tech.",
+    "approximateFees": "INR 1.6L - 1.8L per year (B.Tech)",
+    "placementHighlights": "Average CSE/ECE package INR 16–20+ LPA; leading recruiters in cloud, VLSI, and core engineering.",
+    "officialUrl": "https://www.nitw.ac.in"
+  },
+  {
+    "name": "International Institute of Information Technology (IIIT) Hyderabad",
+    "location": "Hyderabad, Telangana",
+    "coursesOffered": "B.Tech CSE, B.Tech ECE, Dual Degree CSE/AI, M.Tech CSE, M.S. by Research",
+    "acceptedExams": "JEE_MAIN, GATE",
+    "admissionRequirements": "JEE Main percentile (99.8+) or IIIT-H UGEE exam + interview; PGEE for M.Tech.",
+    "approximateFees": "INR 4.0L per year (B.Tech)",
+    "placementHighlights": "Research-intensive CS/AI curriculum; average CSE package INR 25–30 LPA across top global tech firms.",
+    "officialUrl": "https://www.iiit.ac.in"
+  },
+  {
+    "name": "Indian Institute of Information Technology (IIIT) Allahabad",
+    "location": "Prayagraj, Uttar Pradesh",
+    "coursesOffered": "B.Tech IT, B.Tech ECE, M.Tech IT, MBA",
+    "acceptedExams": "JEE_MAIN, GATE, CAT",
+    "admissionRequirements": "JEE Main rank via JoSAA/CSAB for B.Tech IT and ECE.",
+    "approximateFees": "INR 1.8L - 2.1L per year (B.Tech)",
+    "placementHighlights": "Renowned for B.Tech IT and competitive programming culture; average IT package INR 22–26 LPA.",
+    "officialUrl": "https://www.iiita.ac.in"
+  },
+  {
+    "name": "Birla Institute of Technology and Science (BITS) Pilani",
+    "location": "Pilani, Rajasthan (also Goa & Hyderabad)",
+    "coursesOffered": "B.E. CSE, B.E. ECE, B.E. EE, B.E. MECH, B.E. CIVIL, B.E. CHEM, M.Sc. Economics, MBA",
+    "acceptedExams": "BITSAT, CAT",
+    "admissionRequirements": "Merit-based admission purely via BITSAT score and Class 12 minimum 75% in PCM.",
+    "approximateFees": "INR 5.2L - 5.6L per year",
+    "placementHighlights": "Zero-attendance flexibility, Practice School industry internships, median CSE/Circuit package INR 20+ LPA.",
+    "officialUrl": "https://www.bits-pilani.ac.in"
+  },
+  {
+    "name": "Delhi Technological University (DTU)",
+    "location": "New Delhi",
+    "coursesOffered": "B.Tech CSE, B.Tech IT, B.Tech ECE, B.Tech EE, B.Tech MECH, B.Tech CIVIL, B.Tech CHEM, B.Tech BIOTECH, M.Tech, MBA",
+    "acceptedExams": "JEE_MAIN, GATE, CAT",
+    "admissionRequirements": "JEE Main rank through JAC Delhi counselling (85% Delhi region, 15% outside Delhi).",
+    "approximateFees": "INR 2.3L - 2.5L per year (B.Tech)",
+    "placementHighlights": "Strong Delhi-NCR industry access; median CSE/IT packages INR 16–20 LPA.",
+    "officialUrl": "https://www.dtu.ac.in"
+  },
+  {
+    "name": "Netaji Subhas University of Technology (NSUT)",
+    "location": "Dwarka, New Delhi",
+    "coursesOffered": "B.Tech CSE, B.Tech IT, B.Tech ECE, B.Tech EE, B.Tech MECH, B.Tech BIOTECH, M.Tech",
+    "acceptedExams": "JEE_MAIN, GATE",
+    "admissionRequirements": "JEE Main rank via JAC Delhi counselling.",
+    "approximateFees": "INR 2.3L - 2.5L per year (B.Tech)",
+    "placementHighlights": "Excellent CSE/IT/ECE placements across Big Tech, FinTech, and consulting firms.",
+    "officialUrl": "https://www.nsut.ac.in"
+  },
+  {
+    "name": "Vellore Institute of Technology (VIT) Vellore",
+    "location": "Vellore, Tamil Nadu",
+    "coursesOffered": "B.Tech CSE, B.Tech IT, B.Tech ECE, B.Tech EE, B.Tech MECH, B.Tech CIVIL, B.Tech CHEM, B.Tech BIOTECH, M.Tech, MCA",
+    "acceptedExams": "BITSAT, GATE, CAT",
+    "admissionRequirements": "VITEEE entrance exam rank and Class 12 PCM/PCB with minimum 60% aggregate (GATE for M.Tech).",
+    "approximateFees": "INR 2.0L - 4.9L per year (depending on fee category)",
+    "placementHighlights": "Large multi-domain campus recruitment spanning software, cloud, core, and analytics.",
+    "officialUrl": "https://vit.ac.in"
+  },
+  {
+    "name": "Indian Institute of Management (IIM) Ahmedabad",
+    "location": "Ahmedabad, Gujarat",
+    "coursesOffered": "MBA (PGP), MBA-FABM, PGPX (One-Year Executive MBA for Working Professionals), Ph.D.",
+    "acceptedExams": "CAT",
+    "admissionRequirements": "High CAT percentile + Academic profile + Analytical Writing Test & Personal Interview (GMAT for PGPX).",
+    "approximateFees": "INR 25L - 26.5L total (2-year MBA)",
+    "placementHighlights": "India's premier B-school; median domestic CTC INR 30–34+ LPA across MBB consulting, IB, and PM.",
+    "officialUrl": "https://www.iima.ac.in"
+  },
+  {
+    "name": "Indian Institute of Management (IIM) Bangalore",
+    "location": "Bengaluru, Karnataka",
+    "coursesOffered": "MBA (PGP), MBA-BA (Business Analytics), EPGP (One-Year Executive MBA), Ph.D.",
+    "acceptedExams": "CAT",
+    "admissionRequirements": "CAT percentile + work experience weightage + WAT & Personal Interview.",
+    "approximateFees": "INR 24.5L - 26L total (2-year MBA)",
+    "placementHighlights": "Located in India's tech capital; top recruiter base in Product Management, Strategy, and Data Analytics.",
+    "officialUrl": "https://www.iimb.ac.in"
+  },
+  {
+    "name": "Indian Institute of Management (IIM) Calcutta",
+    "location": "Kolkata, West Bengal",
+    "coursesOffered": "MBA, PGDBA (Business Analytics with IIT KGP & ISI), MBAEx (Executive MBA)",
+    "acceptedExams": "CAT",
+    "admissionRequirements": "CAT percentile + academics + WAT & Personal Interview.",
+    "approximateFees": "INR 25L - 27L total (2-year MBA)",
+    "placementHighlights": "Known as India's finance & quantitative analytics powerhouse; median CTC INR 31–33+ LPA.",
+    "officialUrl": "https://www.iimcal.ac.in"
+  },
+  {
+    "name": "University of Delhi (Delhi University - North & South Campus)",
+    "location": "New Delhi",
+    "coursesOffered": "B.Sc. (Hons) Computer Science, B.A. (Hons) Economics, B.Com (Hons), BMS, B.Sc. Life Sciences, MBA (FMS)",
+    "acceptedExams": "CAT, UPSC_CSE, SSC_CGL",
+    "admissionRequirements": "CUET-UG score via CSAS portal for undergraduate programs; CAT percentile for FMS Delhi MBA.",
+    "approximateFees": "INR 15,000 - 45,000 per year (UG); ~INR 2.0L total (FMS MBA)",
+    "placementHighlights": "Unmatched ROI especially at SRCC, St. Stephen's, Hindu, Hansraj, and FMS Delhi (median MBA CTC INR 30+ LPA).",
+    "officialUrl": "https://www.du.ac.in"
+  }
+]

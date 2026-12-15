@@ -1,0 +1,74 @@
+[
+  {
+    "code": "CSE",
+    "name": "Computer Science & Engineering",
+    "degreeName": "B.Tech",
+    "overview": "Core computing discipline focused on algorithms, systems architecture, operating systems, compilers, artificial intelligence, distributed computing, and scalable software engineering.",
+    "coreSubjects": "Data Structures & Algorithms, Computer Organization & Architecture, Operating Systems, Database Management Systems, Computer Networks, Theory of Computation, Compiler Design, Machine Learning",
+    "higherStudyOptions": "M.Tech (CS/AI) at IITs/IISc via GATE, MS in Computer Science abroad, MBA (IIMs via CAT), Ph.D. in AI/Systems",
+    "relevantExamCodes": "JEE_MAIN,JEE_ADV,BITSAT,GATE,CAT"
+  },
+  {
+    "code": "IT",
+    "name": "Information Technology",
+    "degreeName": "B.Tech",
+    "overview": "Applied software and enterprise systems branch centered on full stack web engineering, databases, cloud infrastructure, cybersecurity, data analytics, and modern software delivery.",
+    "coreSubjects": "Data Structures & Algorithms, Object-Oriented Programming (Java/Python), Database Management Systems, Web Technologies, Computer Networks, Cloud Computing, Information Security, Software Engineering",
+    "higherStudyOptions": "M.Tech (IT/CS/Data Science) via GATE, MS in Software Engineering/Data Science, MBA via CAT/XAT, PSU/Govt Tech via GATE/UPSC/SSC",
+    "relevantExamCodes": "JEE_MAIN,JEE_ADV,BITSAT,GATE,CAT,UPSC_CSE"
+  },
+  {
+    "code": "ECE",
+    "name": "Electronics & Communication Engineering",
+    "degreeName": "B.Tech",
+    "overview": "Bridges semiconductor hardware and digital communications, spanning VLSI chip design, embedded systems, IoT, 5G telecom networks, signal processing, and robotics.",
+    "coreSubjects": "Analog & Digital Electronics, Signals & Systems, Microprocessors & Microcontrollers, VLSI Design, Embedded Systems, Digital Signal Processing, Communication Systems, Electromagnetic Waves",
+    "higherStudyOptions": "M.Tech in VLSI / Microelectronics / Embedded Systems / Signal Processing via GATE (EC), MS in ECE, MBA, PSU & ISRO/DRDO Scientist roles",
+    "relevantExamCodes": "JEE_MAIN,JEE_ADV,BITSAT,GATE,UPSC_CSE"
+  },
+  {
+    "code": "EE",
+    "name": "Electrical Engineering",
+    "degreeName": "B.Tech",
+    "overview": "Focuses on electrical power generation, smart grids, power electronics, electric vehicle drivetrains, industrial control systems, and renewable energy integration.",
+    "coreSubjects": "Circuit Theory, Electrical Machines, Power Systems, Power Electronics, Control Systems, Measurements & Instrumentation, High Voltage Engineering, Renewable Energy Systems",
+    "higherStudyOptions": "M.Tech in Power Electronics / Power Systems / Control & EVs via GATE (EE), Engineering Services (IES), PSU Officer roles (NTPC, PGCIL, BHEL), MBA",
+    "relevantExamCodes": "JEE_MAIN,JEE_ADV,BITSAT,GATE,UPSC_CSE"
+  },
+  {
+    "code": "MECH",
+    "name": "Mechanical Engineering",
+    "degreeName": "B.Tech",
+    "overview": "Classic and modern engineering discipline covering machine design, thermodynamics, fluid mechanics, CAD/CAM, automotive/EV systems, aerospace propulsion, and robotics.",
+    "coreSubjects": "Engineering Mechanics, Strength of Materials, Thermodynamics, Fluid Mechanics, Theory of Machines, Machine Design, Heat Transfer, Manufacturing & CAD/CAM, Mechatronics",
+    "higherStudyOptions": "M.Tech in Design / Thermal / Robotics / Aerospace via GATE (ME), PSU & IES roles, MBA in Operations & Supply Chain via CAT",
+    "relevantExamCodes": "JEE_MAIN,JEE_ADV,BITSAT,GATE,CAT"
+  },
+  {
+    "code": "CIVIL",
+    "name": "Civil Engineering",
+    "degreeName": "B.Tech",
+    "overview": "Designs and builds resilient infrastructure including bridges, high-rise structures, metro tunnels, smart cities, highways, water networks, and sustainable environmental systems.",
+    "coreSubjects": "Structural Analysis, Reinforced Concrete & Steel Design, Geotechnical Engineering, Fluid Mechanics & Hydraulics, Transportation Engineering, Environmental Engineering, Surveying, Construction Management",
+    "higherStudyOptions": "M.Tech in Structural / Geotechnical / Urban Infrastructure via GATE (CE), UPSC Engineering Services (IES), CPWD/NHAI/PSU jobs, NICMAR/MBA in Construction Management",
+    "relevantExamCodes": "JEE_MAIN,JEE_ADV,BITSAT,GATE,UPSC_CSE"
+  },
+  {
+    "code": "CHEM",
+    "name": "Chemical Engineering",
+    "degreeName": "B.Tech",
+    "overview": "Applies chemistry, physics, and mathematics to industrial-scale process design across petrochemicals, pharmaceuticals, battery materials, polymers, and clean energy.",
+    "coreSubjects": "Chemical Process Calculations, Chemical Engineering Thermodynamics, Fluid Flow & Mechanical Operations, Heat & Mass Transfer, Chemical Reaction Engineering, Process Dynamics & Control, Plant Design",
+    "higherStudyOptions": "M.Tech in Chemical / Energy / Materials via GATE (CH), PSU roles (ONGC, IOCL, BPCL, HPCL), MS/Ph.D. in Clean Energy & Battery Tech, MBA",
+    "relevantExamCodes": "JEE_MAIN,JEE_ADV,BITSAT,GATE,CAT"
+  },
+  {
+    "code": "BIOTECH",
+    "name": "Biotechnology",
+    "degreeName": "B.Tech",
+    "overview": "Combines molecular biology, genetics, and engineering with computational data analysis to build biopharmaceuticals, genomic tools, diagnostics, and medtech solutions.",
+    "coreSubjects": "Biochemistry, Microbiology, Molecular Biology & Genetics, Bioprocess Engineering, Bioinformatics, Immunology, Downstream Processing, Genetic Engineering, Biostatistics",
+    "higherStudyOptions": "M.Tech / M.S. in Biotechnology / Bioinformatics / Biomedical Engineering via GATE (BT/XL) & GAT-B, Ph.D. in Life Sciences, MBA in Healthcare Management",
+    "relevantExamCodes": "JEE_MAIN,JEE_ADV,BITSAT,GATE,CAT"
+  }
+]
