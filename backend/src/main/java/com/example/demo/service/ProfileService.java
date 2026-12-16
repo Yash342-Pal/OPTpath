@@ -52,16 +52,36 @@ public class ProfileService {
         UserProfile profile = userProfileRepository.findByUserId(user.getId())
                 .orElseGet(() -> UserProfile.builder().user(user).build());
 
-        profile.setAge(request.getAge());
-        profile.setCurrentStage(normalizeStage(request.getCurrentStage()));
-        profile.setHighestQualification(request.getHighestQualification());
-        profile.setCurrentClassOrDegree(request.getCurrentClassOrDegree());
-        profile.setStreamOrBranch(request.getStreamOrBranch());
-        profile.setCurrentProfession(request.getCurrentProfession());
-        profile.setYearsOfExperience(request.getYearsOfExperience());
-        profile.setInterests(request.getInterests());
-        profile.setSkills(request.getSkills());
-        profile.setCareerGoal(request.getCareerGoal());
+        if (request.getAge() != null) {
+            profile.setAge(request.getAge());
+        }
+        if (request.getCurrentStage() != null) {
+            profile.setCurrentStage(normalizeStage(request.getCurrentStage()));
+        }
+        if (request.getHighestQualification() != null) {
+            profile.setHighestQualification(request.getHighestQualification());
+        }
+        if (request.getCurrentClassOrDegree() != null) {
+            profile.setCurrentClassOrDegree(request.getCurrentClassOrDegree());
+        }
+        if (request.getStreamOrBranch() != null) {
+            profile.setStreamOrBranch(request.getStreamOrBranch());
+        }
+        if (request.getCurrentProfession() != null) {
+            profile.setCurrentProfession(request.getCurrentProfession());
+        }
+        if (request.getYearsOfExperience() != null) {
+            profile.setYearsOfExperience(request.getYearsOfExperience());
+        }
+        if (request.getInterests() != null) {
+            profile.setInterests(request.getInterests());
+        }
+        if (request.getSkills() != null) {
+            profile.setSkills(request.getSkills());
+        }
+        if (request.getCareerGoal() != null) {
+            profile.setCareerGoal(request.getCareerGoal());
+        }
         profile.setLevelTag(computeLevelTag(
                 profile.getCurrentStage(),
                 profile.getHighestQualification(),
@@ -175,14 +195,32 @@ public class ProfileService {
         return currentStage.trim().toUpperCase(Locale.ROOT).replace(' ', '_');
     }
 
-    private AppUser findUserByEmail(String email) {
+    @Transactional(readOnly = true)
+    public AppUser findUserByEmail(String email) {
         String normalized = email == null ? "" : email.trim().toLowerCase(Locale.ROOT);
         return appUserRepository.findByEmail(normalized)
                 .or(() -> appUserRepository.findByEmail(email))
                 .orElseThrow(() -> new ResourceNotFoundException("User not found: " + email));
     }
 
-    private ProfileResponse toProfileResponse(AppUser user, UserProfile profile) {
+    @Transactional(readOnly = true)
+    public UserProfile findProfileByEmail(String email) {
+        AppUser user = findUserByEmail(email);
+        return userProfileRepository.findByUserId(user.getId())
+                .orElseThrow(() -> new ResourceNotFoundException("Profile not found for user: " + email));
+    }
+
+    @Transactional(readOnly = true)
+    public java.util.Optional<UserProfile> findProfileOptionalByEmail(String email) {
+        if (email == null || email.isBlank() || "anonymousUser".equals(email)) {
+            return java.util.Optional.empty();
+        }
+        String normalized = email.trim().toLowerCase(Locale.ROOT);
+        return userProfileRepository.findByUserEmail(normalized)
+                .or(() -> userProfileRepository.findByUserEmail(email));
+    }
+
+    public ProfileResponse toProfileResponse(AppUser user, UserProfile profile) {
         return ProfileResponse.builder()
                 .userId(user.getId())
                 .name(user.getName())

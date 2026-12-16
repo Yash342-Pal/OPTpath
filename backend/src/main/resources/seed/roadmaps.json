@@ -3568,5 +3568,125 @@
                           "targetLevel":  "EXPERIENCED"
                       }
                   ]
+    },
+    {
+        "careerCode": "IT_ANALYST",
+        "title": "Data & Business Analyst Career Roadmap",
+        "summary": "Structured step-by-step preparation plan to become job-ready as a Data or Business Analyst.",
+        "totalDuration": "4 - 6 Months",
+        "certifications": "Microsoft Power BI Data Analyst (PL-300), Google Data Analytics",
+        "careerOpportunities": "Data Analyst, Business Analyst, Product Analyst, Operations Analyst",
+        "steps": [
+            {
+                "stepOrder": 1,
+                "title": "Advanced Excel & Business Metrics",
+                "description": "Master pivot tables, XLOOKUP, cohort tracking, and core business KPIs (CAC, LTV, retention, conversion).",
+                "skillsCovered": "Microsoft Excel, Business Communication, KPI Analysis",
+                "suggestedResources": "ExcelIsFun, Corporate Finance Institute",
+                "practicalProjects": "E-Commerce Sales & Cohort Workbook",
+                "estimatedDuration": "3 Weeks",
+                "targetLevel": "BEGINNER"
+            },
+            {
+                "stepOrder": 2,
+                "title": "SQL Querying & Data Modeling",
+                "description": "Write complex joins, CTEs, window functions, and aggregations to extract insights from relational databases.",
+                "skillsCovered": "SQL, MySQL, PostgreSQL",
+                "suggestedResources": "Mode SQL Tutorial, LeetCode SQL 50",
+                "practicalProjects": "Customer Churn & Revenue SQL Case Study",
+                "estimatedDuration": "4 Weeks",
+                "targetLevel": "ALL"
+            },
+            {
+                "stepOrder": 3,
+                "title": "BI Dashboards (Power BI / Tableau)",
+                "description": "Design executive-ready interactive dashboards with DAX/calculated fields and clean visual storytelling.",
+                "skillsCovered": "Power BI, Tableau, Data Visualization",
+                "suggestedResources": "Microsoft Learn PL-300, Guy in a Cube",
+                "practicalProjects": "Executive Supply Chain & Sales Dashboard",
+                "estimatedDuration": "4 Weeks",
+                "targetLevel": "ALL"
+            },
+            {
+                "stepOrder": 4,
+                "title": "Python (Pandas) & Applied Statistics",
+                "description": "Automate data cleaning, exploratory analysis, hypothesis testing, and A/B test evaluation.",
+                "skillsCovered": "Python, Pandas, Statistics, A/B Testing",
+                "suggestedResources": "Kaggle Pandas, StatQuest",
+                "practicalProjects": "Product Funnel A/B Test Analysis Notebook",
+                "estimatedDuration": "4 Weeks",
+                "targetLevel": "ALL"
+            },
+            {
+                "stepOrder": 5,
+                "title": "Product Strategy & Case Study Presentations",
+                "description": "Frame ambiguous business problems into structured root-cause analyses and stakeholder recommendations.",
+                "skillsCovered": "Product Analytics, Stakeholder Storytelling",
+                "suggestedResources": "Exponent PM & Analytics Cases",
+                "practicalProjects": "End-to-End Business Case Deck",
+                "estimatedDuration": "3 Weeks",
+                "targetLevel": "EXPERIENCED"
+            }
+        ]
+    },
+    {
+        "careerCode": "IT_QA_TESTER",
+        "title": "Software Testing & QA Engineering Career Roadmap",
+        "summary": "Structured step-by-step preparation plan to become job-ready in Software Testing, Automation QA, and SDET roles.",
+        "totalDuration": "4 - 5 Months",
+        "certifications": "ISTQB Foundation Level, Selenium / Playwright Automation Certification",
+        "careerOpportunities": "QA Engineer, Software Tester, SDET, Automation Test Engineer",
+        "steps": [
+            {
+                "stepOrder": 1,
+                "title": "Software Testing Fundamentals & SDLC",
+                "description": "Learn STLC, test case design techniques, boundary value analysis, bug life cycle, and Jira reporting.",
+                "skillsCovered": "Manual Testing, Test Planning, Bug Tracking",
+                "suggestedResources": "ISTQB Syllabus, Guru99 Software Testing",
+                "practicalProjects": "Complete Test Plan & Bug Report Suite for E-Commerce App",
+                "estimatedDuration": "3 Weeks",
+                "targetLevel": "BEGINNER"
+            },
+            {
+                "stepOrder": 2,
+                "title": "API Testing & SQL Verification",
+                "description": "Validate REST APIs, status codes, schemas, and backend database state using Postman and SQL.",
+                "skillsCovered": "Postman, REST API Testing, SQL",
+                "suggestedResources": "Postman Academy, SQLBolt",
+                "practicalProjects": "Automated Postman Collection with Assertions",
+                "estimatedDuration": "3 Weeks",
+                "targetLevel": "ALL"
+            },
+            {
+                "stepOrder": 3,
+                "title": "Programming & UI Test Automation",
+                "description": "Build Page Object Model automation suites using Java/Python with Selenium or Playwright.",
+                "skillsCovered": "Java / Python, Selenium, Playwright, TestNG / JUnit",
+                "suggestedResources": "Test Automation University, Playwright Docs",
+                "practicalProjects": "Cross-Browser E2E Regression Framework",
+                "estimatedDuration": "5 Weeks",
+                "targetLevel": "ALL"
+            },
+            {
+                "stepOrder": 4,
+                "title": "API Automation & Performance Testing",
+                "description": "Automate backend API suites with REST Assured and run load tests using JMeter or k6.",
+                "skillsCovered": "REST Assured, JMeter, Performance Testing",
+                "suggestedResources": "REST Assured Docs, k6 Guides",
+                "practicalProjects": "API + Load Test Benchmark Suite",
+                "estimatedDuration": "3 Weeks",
+                "targetLevel": "EXPERIENCED"
+            },
+            {
+                "stepOrder": 5,
+                "title": "CI/CD Quality Gates & Git Workflows",
+                "description": "Integrate automated regression suites into GitHub Actions / Jenkins with HTML test reporting.",
+                "skillsCovered": "Git, CI/CD, GitHub Actions, Docker",
+                "suggestedResources": "GitHub Actions Docs, Allure Report",
+                "practicalProjects": "CI Pipeline Running Headless Browser & API Tests",
+                "estimatedDuration": "2 Weeks",
+                "targetLevel": "ALL"
+            }
+        ]
     }
 ]

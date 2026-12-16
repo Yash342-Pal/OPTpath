@@ -6,14 +6,13 @@ import com.example.demo.entity.CareerDomain;
 import com.example.demo.entity.CareerSwitch;
 import com.example.demo.entity.Exam;
 import com.example.demo.entity.PathwayNode;
+import com.example.demo.entity.SideIncomeOption;
 import com.example.demo.entity.UserProfile;
-import com.example.demo.exception.ResourceNotFoundException;
 import com.example.demo.repository.BranchRepository;
 import com.example.demo.repository.CareerDomainRepository;
 import com.example.demo.repository.CareerSwitchRepository;
 import com.example.demo.repository.ExamRepository;
 import com.example.demo.repository.PathwayNodeRepository;
-import com.example.demo.repository.UserProfileRepository;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedHashMap;
@@ -30,20 +29,17 @@ import org.springframework.transaction.annotation.Transactional;
 @RequiredArgsConstructor
 public class OpportunityService {
 
-    private final UserProfileRepository userProfileRepository;
     private final PathwayNodeRepository pathwayNodeRepository;
     private final BranchRepository branchRepository;
     private final CareerDomainRepository careerDomainRepository;
     private final ExamRepository examRepository;
     private final CareerSwitchRepository careerSwitchRepository;
     private final ProfileService profileService;
+    private final SideIncomeService sideIncomeService;
 
     @Transactional(readOnly = true)
     public OpportunityResponse getPersonalizedOpportunities(String email) {
-        String normalizedEmail = email == null ? "" : email.trim().toLowerCase(Locale.ROOT);
-        UserProfile profile = userProfileRepository.findByUserEmail(normalizedEmail)
-                .or(() -> userProfileRepository.findByUserEmail(email))
-                .orElseThrow(() -> new ResourceNotFoundException("Profile not found for user: " + email));
+        UserProfile profile = profileService.findProfileByEmail(email);
 
         String stage = profileService.normalizeStage(profile.getCurrentStage());
         String levelTag = profile.getLevelTag();
@@ -62,6 +58,11 @@ public class OpportunityService {
         List<CareerDomain> careers = findRecommendedCareers(profile, stage, levelTag, branchCode);
         List<Exam> exams = findRecommendedExams(stage, levelTag, branches);
         List<CareerSwitch> switches = findRecommendedSwitches(profile, stage);
+        List<SideIncomeOption> sideIncomes = ("WORKING_PROFESSIONAL".equals(stage)
+                || "GRADUATE".equals(stage)
+                || "UG_STUDENT".equals(stage))
+                ? sideIncomeService.getRecommendedForProfile(profile)
+                : List.of();
 
         return OpportunityResponse.builder()
                 .profileSummary(summary)
@@ -70,6 +71,7 @@ public class OpportunityService {
                 .recommendedCareers(careers)
                 .recommendedExams(exams)
                 .recommendedSwitches(switches)
+                .recommendedSideIncomes(sideIncomes)
                 .build();
     }
 

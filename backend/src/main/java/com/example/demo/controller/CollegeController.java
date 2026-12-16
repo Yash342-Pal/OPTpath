@@ -22,9 +22,11 @@ public class CollegeController {
     public ResponseEntity<List<College>> getColleges(
             @RequestParam(required = false) String exam,
             @RequestParam(required = false) String course,
-            @RequestParam(required = false) String location
+            @RequestParam(required = false) String location,
+            @RequestParam(required = false) String type,
+            @RequestParam(required = false) String q
     ) {
-        return ResponseEntity.ok(collegeService.getColleges(exam, course, location));
+        return ResponseEntity.ok(collegeService.getColleges(exam, course, location, type, q));
     }
 
     @GetMapping("/{id}")

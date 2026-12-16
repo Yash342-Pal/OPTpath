@@ -2,11 +2,13 @@ package com.example.demo.controller;
 
 import com.example.demo.dto.CareerCompareItem;
 import com.example.demo.dto.CareerDetailResponse;
+import com.example.demo.dto.CareerFitResponse;
 import com.example.demo.entity.CareerDomain;
 import com.example.demo.service.CareerService;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -37,5 +39,13 @@ public class CareerController {
     @GetMapping("/{id}")
     public ResponseEntity<CareerDetailResponse> getCareerById(@PathVariable Long id) {
         return ResponseEntity.ok(careerService.getCareerById(id));
+    }
+
+    @GetMapping("/{id}/fit")
+    public ResponseEntity<CareerFitResponse> getCareerFit(
+            @PathVariable Long id,
+            Authentication authentication
+    ) {
+        return ResponseEntity.ok(careerService.getCareerFit(id, authentication.getName()));
     }
 }

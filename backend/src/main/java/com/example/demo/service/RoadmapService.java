@@ -1,18 +1,21 @@
 package com.example.demo.service;
 
 import com.example.demo.dto.RoadmapDetailResponse;
+import com.example.demo.dto.RoadmapProgressResponse;
+import com.example.demo.entity.AppUser;
 import com.example.demo.entity.CareerDomain;
 import com.example.demo.entity.Roadmap;
 import com.example.demo.entity.RoadmapStep;
+import com.example.demo.entity.RoadmapStepProgress;
 import com.example.demo.entity.UserProfile;
 import com.example.demo.exception.ResourceNotFoundException;
 import com.example.demo.repository.CareerDomainRepository;
 import com.example.demo.repository.RoadmapRepository;
+import com.example.demo.repository.RoadmapStepProgressRepository;
 import com.example.demo.repository.RoadmapStepRepository;
-import com.example.demo.repository.UserProfileRepository;
-import java.util.LinkedHashSet;
+import com.example.demo.util.SkillMatcher;
 import java.util.List;
-import java.util.Locale;
+import java.util.Optional;
 import java.util.Set;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -22,12 +25,11 @@ import org.springframework.transaction.annotation.Transactional;
 @RequiredArgsConstructor
 public class RoadmapService {
 
-    private static final Set<String> STOP_WORDS = Set.of("and", "or", "with", "the", "for", "in", "of", "to", "basics");
-
     private final RoadmapRepository roadmapRepository;
     private final RoadmapStepRepository roadmapStepRepository;
+    private final RoadmapStepProgressRepository roadmapStepProgressRepository;
     private final CareerDomainRepository careerDomainRepository;
-    private final UserProfileRepository userProfileRepository;
+    private final ProfileService profileService;
 
     @Transactional(readOnly = true)
     public RoadmapDetailResponse getRoadmapByCareerId(Long careerId, String level, String authenticatedEmail) {
@@ -63,7 +65,7 @@ public class RoadmapService {
                         .practicalProjects(step.getPracticalProjects())
                         .estimatedDuration(step.getEstimatedDuration())
                         .targetLevel(step.getTargetLevel())
-                        .alreadyCovered(isStepCovered(step.getSkillsCovered(), userSkillTokens))
+                        .alreadyCovered(SkillMatcher.matchesAnyToken(step.getSkillsCovered(), userSkillTokens))
                         .build())
                 .toList();
 
@@ -82,49 +84,83 @@ public class RoadmapService {
                 .build();
     }
 
+    @Transactional(readOnly = true)
+    public RoadmapProgressResponse getProgress(Long careerId, String email) {
+        AppUser user = profileService.findUserByEmail(email);
+        Roadmap roadmap = roadmapRepository.findByCareerId(careerId)
+                .orElseThrow(() -> new ResourceNotFoundException("Roadmap not found for careerId: " + careerId));
+        return buildProgressResponse(user.getId(), roadmap, careerId);
+    }
+
+    @Transactional
+    public RoadmapProgressResponse toggleStepProgress(Long careerId, Long stepId, String email) {
+        AppUser user = profileService.findUserByEmail(email);
+        Roadmap roadmap = roadmapRepository.findByCareerId(careerId)
+                .orElseThrow(() -> new ResourceNotFoundException("Roadmap not found for careerId: " + careerId));
+        RoadmapStep step = roadmapStepRepository.findById(stepId)
+                .orElseThrow(() -> new ResourceNotFoundException("Roadmap step not found with id: " + stepId));
+        if (!roadmap.getId().equals(step.getRoadmapId())) {
+            throw new IllegalArgumentException("Step " + stepId + " does not belong to roadmap for career " + careerId);
+        }
+
+        Optional<RoadmapStepProgress> existing = roadmapStepProgressRepository
+                .findByUserIdAndRoadmapIdAndStepId(user.getId(), roadmap.getId(), stepId);
+        if (existing.isPresent()) {
+            roadmapStepProgressRepository.delete(existing.get());
+        } else {
+            roadmapStepProgressRepository.save(RoadmapStepProgress.builder()
+                    .userId(user.getId())
+                    .roadmapId(roadmap.getId())
+                    .careerId(careerId)
+                    .stepId(stepId)
+                    .build());
+        }
+
+        return buildProgressResponse(user.getId(), roadmap, careerId);
+    }
+
+    @Transactional(readOnly = true)
+    public List<RoadmapProgressResponse> getAllUserProgress(Long userId) {
+        List<RoadmapStepProgress> allProgress = roadmapStepProgressRepository.findByUserId(userId);
+        return allProgress.stream()
+                .map(RoadmapStepProgress::getCareerId)
+                .distinct()
+                .map(careerId -> roadmapRepository.findByCareerId(careerId)
+                        .map(r -> buildProgressResponse(userId, r, careerId))
+                        .orElse(null))
+                .filter(java.util.Objects::nonNull)
+                .toList();
+    }
+
+    private RoadmapProgressResponse buildProgressResponse(Long userId, Roadmap roadmap, Long careerId) {
+        List<RoadmapStep> allSteps = roadmapStepRepository.findByRoadmapIdOrderByStepOrderAsc(roadmap.getId());
+        List<Long> completedIds = roadmapStepProgressRepository
+                .findByUserIdAndRoadmapId(userId, roadmap.getId())
+                .stream()
+                .map(RoadmapStepProgress::getStepId)
+                .toList();
+        int total = allSteps.size();
+        int completed = completedIds.size();
+        int pct = total == 0 ? 0 : (int) Math.round((completed * 100.0) / total);
+        String careerTitle = careerDomainRepository.findById(careerId)
+                .map(CareerDomain::getTitle)
+                .orElse(roadmap.getTitle());
+
+        return RoadmapProgressResponse.builder()
+                .roadmapId(roadmap.getId())
+                .careerId(careerId)
+                .careerTitle(careerTitle)
+                .totalSteps(total)
+                .completedSteps(completed)
+                .completionPercentage(pct)
+                .completedStepIds(completedIds)
+                .build();
+    }
+
     private Set<String> loadUserSkillTokens(String email) {
-        if (email == null || email.isBlank()) {
-            return Set.of();
-        }
-        String normalized = email.trim().toLowerCase(Locale.ROOT);
-        return userProfileRepository.findByUserEmail(normalized)
-                .or(() -> userProfileRepository.findByUserEmail(email))
+        return profileService.findProfileOptionalByEmail(email)
                 .map(UserProfile::getSkills)
-                .map(this::extractSkillTokens)
+                .map(SkillMatcher::extractNormalizedTokens)
                 .orElse(Set.of());
-    }
-
-    private boolean isStepCovered(String skillsCovered, Set<String> userSkillTokens) {
-        if (userSkillTokens.isEmpty() || skillsCovered == null || skillsCovered.isBlank()) {
-            return false;
-        }
-        String lowerSkillsCovered = skillsCovered.toLowerCase(Locale.ROOT);
-        Set<String> stepTokens = extractSkillTokens(skillsCovered);
-        for (String userToken : userSkillTokens) {
-            if (stepTokens.contains(userToken) || (userToken.length() >= 3 && lowerSkillsCovered.contains(userToken))) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    private Set<String> extractSkillTokens(String rawSkills) {
-        if (rawSkills == null || rawSkills.isBlank()) {
-            return Set.of();
-        }
-        Set<String> tokens = new LinkedHashSet<>();
-        for (String phrase : rawSkills.toLowerCase(Locale.ROOT).split("[,;/|]+")) {
-            String trimmedPhrase = phrase.trim();
-            if (trimmedPhrase.length() >= 2 && !STOP_WORDS.contains(trimmedPhrase)) {
-                tokens.add(trimmedPhrase);
-            }
-            for (String word : trimmedPhrase.split("[\\s()&]+")) {
-                String trimmedWord = word.trim();
-                if (trimmedWord.length() >= 2 && !STOP_WORDS.contains(trimmedWord)) {
-                    tokens.add(trimmedWord);
-                }
-            }
-        }
-        return tokens;
     }
 }

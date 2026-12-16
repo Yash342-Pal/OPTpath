@@ -9,6 +9,7 @@ import com.example.demo.entity.PathwayEdge;
 import com.example.demo.entity.PathwayNode;
 import com.example.demo.entity.Roadmap;
 import com.example.demo.entity.RoadmapStep;
+import com.example.demo.entity.SideIncomeOption;
 import com.example.demo.repository.BranchRepository;
 import com.example.demo.repository.CareerDomainRepository;
 import com.example.demo.repository.CareerSwitchRepository;
@@ -18,6 +19,7 @@ import com.example.demo.repository.PathwayEdgeRepository;
 import com.example.demo.repository.PathwayNodeRepository;
 import com.example.demo.repository.RoadmapRepository;
 import com.example.demo.repository.RoadmapStepRepository;
+import com.example.demo.repository.SideIncomeOptionRepository;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.HashMap;
@@ -48,13 +50,15 @@ public class DataInitializer implements CommandLineRunner {
     private final CareerSwitchRepository careerSwitchRepository;
     private final PathwayNodeRepository pathwayNodeRepository;
     private final PathwayEdgeRepository pathwayEdgeRepository;
+    private final SideIncomeOptionRepository sideIncomeOptionRepository;
 
     @Override
     @Transactional
     public void run(String... args) throws Exception {
         if (branchRepository.count() > 0) {
-            log.info("Database already seeded ({} branches found). Skipping seed initialization.",
+            log.info("Database already seeded ({} branches found). Syncing incremental seed data...",
                     branchRepository.count());
+            syncIncrementalSeedData();
             return;
         }
 
@@ -67,8 +71,87 @@ public class DataInitializer implements CommandLineRunner {
         seedColleges();
         seedCareerSwitches(careerIdsByCode);
         seedPathways(branchIdsByCode, careerIdsByCode, examIdsByCode);
+        seedSideIncomes();
 
         log.info("Database seeding completed successfully.");
+    }
+
+    private void syncIncrementalSeedData() throws IOException {
+        seedSideIncomes();
+
+        Map<String, Long> examIdsByCode = new HashMap<>();
+        examRepository.findAll().forEach(e -> examIdsByCode.put(e.getCode(), e.getId()));
+        Map<String, Long> branchIdsByCode = new HashMap<>();
+        branchRepository.findAll().forEach(b -> branchIdsByCode.put(b.getCode(), b.getId()));
+        Map<String, Long> careerIdsByCode = new HashMap<>();
+        careerDomainRepository.findAll().forEach(c -> careerIdsByCode.put(c.getCode(), c.getId()));
+
+        List<CareerDomain> seedCareers = readJson("seed/careers.json", new TypeReference<>() {});
+        for (CareerDomain career : seedCareers) {
+            if (!careerIdsByCode.containsKey(career.getCode())) {
+                CareerDomain saved = careerDomainRepository.save(career);
+                careerIdsByCode.put(saved.getCode(), saved.getId());
+                log.info("Added missing career domain: {}", saved.getCode());
+            }
+        }
+
+        List<RoadmapSeed> roadmapSeeds = readJson("seed/roadmaps.json", new TypeReference<>() {});
+        for (RoadmapSeed seed : roadmapSeeds) {
+            Long careerId = careerIdsByCode.get(seed.getCareerCode());
+            if (careerId != null && roadmapRepository.findByCareerId(careerId).isEmpty()) {
+                saveRoadmapWithSteps(seed, careerId);
+                log.info("Added missing roadmap for career: {}", seed.getCareerCode());
+            }
+        }
+
+        PathwaysSeed pathwaysSeed = readJson("seed/pathways.json", new TypeReference<>() {});
+        Map<String, Long> nodeIdsByCode = new HashMap<>();
+        pathwayNodeRepository.findAll().forEach(n -> nodeIdsByCode.put(n.getCode(), n.getId()));
+
+        if (pathwaysSeed.getNodes() != null) {
+            for (PathwayNodeSeed n : pathwaysSeed.getNodes()) {
+                if (!nodeIdsByCode.containsKey(n.getCode())) {
+                    PathwayNode savedNode = pathwayNodeRepository.save(PathwayNode.builder()
+                            .code(n.getCode())
+                            .type(n.getType())
+                            .title(n.getTitle())
+                            .subtitle(n.getSubtitle())
+                            .description(n.getDescription())
+                            .levelTag(n.getLevelTag())
+                            .linkedBranchId(optionalId(branchIdsByCode, n.getLinkedBranchCode(), "branch"))
+                            .linkedCareerId(optionalId(careerIdsByCode, n.getLinkedCareerCode(), "career"))
+                            .linkedExamId(optionalId(examIdsByCode, n.getLinkedExamCode(), "exam"))
+                            .build());
+                    nodeIdsByCode.put(savedNode.getCode(), savedNode.getId());
+                    log.info("Added missing pathway node: {}", savedNode.getCode());
+                }
+            }
+        }
+
+        if (pathwaysSeed.getEdges() != null) {
+            for (PathwayEdgeSeed e : pathwaysSeed.getEdges()) {
+                Long fromId = nodeIdsByCode.get(e.getFromCode());
+                Long toId = nodeIdsByCode.get(e.getToCode());
+                if (fromId != null && toId != null
+                        && !pathwayEdgeRepository.existsByFromNodeIdAndToNodeId(fromId, toId)) {
+                    pathwayEdgeRepository.save(PathwayEdge.builder()
+                            .fromNodeId(fromId)
+                            .toNodeId(toId)
+                            .relationLabel(e.getRelationLabel())
+                            .displayOrder(e.getDisplayOrder())
+                            .build());
+                }
+            }
+        }
+    }
+
+    private void seedSideIncomes() throws IOException {
+        if (sideIncomeOptionRepository.count() > 0) {
+            return;
+        }
+        List<SideIncomeOption> options = readJson("seed/side_incomes.json", new TypeReference<>() {});
+        sideIncomeOptionRepository.saveAll(options);
+        log.info("Seeded {} side-income options.", options.size());
     }
 
     private Map<String, Long> seedExams() throws IOException {
@@ -111,36 +194,41 @@ public class DataInitializer implements CommandLineRunner {
 
         for (RoadmapSeed seed : seeds) {
             Long careerId = requireId(careerIdsByCode, seed.getCareerCode(), "career");
-            Roadmap roadmap = Roadmap.builder()
-                    .careerId(careerId)
-                    .title(seed.getTitle())
-                    .summary(seed.getSummary())
-                    .totalDuration(seed.getTotalDuration())
-                    .certifications(seed.getCertifications())
-                    .careerOpportunities(seed.getCareerOpportunities())
-                    .build();
-            Roadmap savedRoadmap = roadmapRepository.save(roadmap);
+            stepCount += saveRoadmapWithSteps(seed, careerId);
             roadmapCount++;
-
-            if (seed.getSteps() != null) {
-                List<RoadmapStep> steps = seed.getSteps().stream()
-                        .map(step -> RoadmapStep.builder()
-                                .roadmapId(savedRoadmap.getId())
-                                .stepOrder(step.getStepOrder())
-                                .title(step.getTitle())
-                                .description(step.getDescription())
-                                .skillsCovered(step.getSkillsCovered())
-                                .suggestedResources(step.getSuggestedResources())
-                                .practicalProjects(step.getPracticalProjects())
-                                .estimatedDuration(step.getEstimatedDuration())
-                                .targetLevel(step.getTargetLevel())
-                                .build())
-                        .toList();
-                roadmapStepRepository.saveAll(steps);
-                stepCount += steps.size();
-            }
         }
         log.info("Seeded {} roadmaps with {} steps.", roadmapCount, stepCount);
+    }
+
+    private int saveRoadmapWithSteps(RoadmapSeed seed, Long careerId) {
+        Roadmap roadmap = Roadmap.builder()
+                .careerId(careerId)
+                .title(seed.getTitle())
+                .summary(seed.getSummary())
+                .totalDuration(seed.getTotalDuration())
+                .certifications(seed.getCertifications())
+                .careerOpportunities(seed.getCareerOpportunities())
+                .build();
+        Roadmap savedRoadmap = roadmapRepository.save(roadmap);
+
+        if (seed.getSteps() == null || seed.getSteps().isEmpty()) {
+            return 0;
+        }
+        List<RoadmapStep> steps = seed.getSteps().stream()
+                .map(step -> RoadmapStep.builder()
+                        .roadmapId(savedRoadmap.getId())
+                        .stepOrder(step.getStepOrder())
+                        .title(step.getTitle())
+                        .description(step.getDescription())
+                        .skillsCovered(step.getSkillsCovered())
+                        .suggestedResources(step.getSuggestedResources())
+                        .practicalProjects(step.getPracticalProjects())
+                        .estimatedDuration(step.getEstimatedDuration())
+                        .targetLevel(step.getTargetLevel())
+                        .build())
+                .toList();
+        roadmapStepRepository.saveAll(steps);
+        return steps.size();
     }
 
     private void seedColleges() throws IOException {

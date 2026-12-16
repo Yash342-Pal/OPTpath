@@ -1,59 +1,45 @@
-﻿# OPT YOUR PATH - Backend REST API Contract
+# Opt Your Path — Frontend REST API Contract
 
-## 1. Base Configuration
-
-**Base URL:** `http://localhost:8080`
-
-**Content-Type:** `application/json`
-
-**Database:** H2 (MySQL compatibility mode)
-
-**H2 JDBC URL:**
-`jdbc:h2:file:./data/optyourpath_db;MODE=MySQL;DB_CLOSE_DELAY=-1`
-
-## 2. Authentication
-
-The application uses JWT-based authentication.
-
-For protected endpoints, include:
-
-```http
-Authorization: Bearer <jwt_token>
-```
-
-### Public endpoints
-
-- `GET /api/health`
-- `POST /api/auth/register`
-- `POST /api/auth/login`
-- All GET endpoints under `/api/pathways`
-- All GET endpoints under `/api/branches`
-- All GET endpoints under `/api/exams`
-- All GET endpoints under `/api/colleges`
-- All GET endpoints under `/api/careers`
-- All GET endpoints under `/api/roadmaps`
-- All GET endpoints under `/api/switch`
-
-### Protected endpoints
-
-- `GET /api/profile`
-- `PUT /api/profile`
-- `GET /api/opportunities`
-
-These endpoints require a valid JWT token.
+**Base URL:** `http://localhost:8080`  
+**Swagger UI:** `http://localhost:8080/swagger-ui.html`  
+**OpenAPI Spec:** `http://localhost:8080/v3/api-docs`  
+**H2 Console (opt-in local dev via `H2_CONSOLE_ENABLED=true`):** `http://localhost:8080/h2-console`
 
 ---
 
-## 3. Health Check
+## Authentication & Headers
 
-### GET `/api/health`
+- **Content-Type:** `application/json`
+- **Authorization Header (for authenticated endpoints):**
+  ```http
+  Authorization: Bearer <jwt_token>
+  ```
 
-Checks backend availability.
+## Standard Error Response Format
 
-**Authentication:** Not required.
+All error responses (`400`, `401`, `403`, `404`, `405`, `500`) follow this JSON shape:
 
-**Response: 200 OK**
+```json
+{
+  "timestamp": "2026-12-16T18:15:00Z",
+  "status": 400,
+  "error": "Bad Request",
+  "message": "Validation failed",
+  "fieldErrors": {
+    "email": "Email must be valid"
+  }
+}
+```
+*(Note: `fieldErrors` is included only for `400` validation errors from `MethodArgumentNotValidException`.)*
 
+---
+
+## 0. Health Check
+
+### `GET /api/health`
+Check backend and database status. **Auth:** Public.
+
+**Response (`200 OK`):**
 ```json
 {
   "status": "UP",
@@ -64,68 +50,46 @@ Checks backend availability.
 
 ---
 
-## 4. Authentication APIs
+## 1. Authentication (`/api/auth`)
 
-### POST `/api/auth/register`
-
-Registers a new user and returns a JWT token.
-
-**Authentication:** Not required.
+### `POST /api/auth/register`
+Register a new user account and receive a JWT token. **Auth:** Public.
 
 **Request Body:**
-
 ```json
 {
   "name": "Aarav Sharma",
   "email": "aarav@example.com",
   "password": "Password@123",
-  "age": 20,
-  "currentStage": "UG_STUDENT",
-  "highestQualification": "Class 12",
-  "currentClassOrDegree": "B.Tech IT",
-  "streamOrBranch": "Information Technology",
+  "age": 18,
+  "currentStage": "CLASS_12",
+  "highestQualification": "Class 10",
+  "currentClassOrDegree": "Class 12",
+  "streamOrBranch": "Science Mathematics",
   "currentProfession": null,
   "yearsOfExperience": 0,
-  "interests": "Java, Backend Development",
-  "skills": "Java, SQL",
-  "careerGoal": "Become a Java Backend Developer"
+  "interests": "Software, AI",
+  "skills": "Python, SQL",
+  "careerGoal": "Backend Engineer"
 }
 ```
+*(Required: `name`, `email`, `password` min 6 chars. Optional bounds: `age` 5–120, `yearsOfExperience` 0–80.)*
 
-**Required fields:**
-
-- name
-- email
-- password
-
-**Validation:**
-
-- Name cannot be blank.
-- Email must be valid.
-- Password must contain at least 6 characters.
-
-Other registration fields are optional.
-
-**Response: 201 Created**
-
+**Response (`201 Created`):**
 ```json
 {
-  "token": "<jwt_token>",
+  "token": "eyJhbGciOiJIUzI1NiJ9...",
   "userId": 1,
   "name": "Aarav Sharma",
   "email": "aarav@example.com",
-  "levelTag": "UG_BTECH_IT"
+  "levelTag": "CLASS_12_MATH"
 }
 ```
 
-### POST `/api/auth/login`
-
-Authenticates an existing user.
-
-**Authentication:** Not required.
+### `POST /api/auth/login`
+Authenticate an existing user and receive a JWT token. **Auth:** Public.
 
 **Request Body:**
-
 ```json
 {
   "email": "aarav@example.com",
@@ -133,34 +97,25 @@ Authenticates an existing user.
 }
 ```
 
-Both fields are required. Email must be valid.
-
-**Response: 200 OK**
-
+**Response (`200 OK`):**
 ```json
 {
-  "token": "<jwt_token>",
+  "token": "eyJhbGciOiJIUzI1NiJ9...",
   "userId": 1,
   "name": "Aarav Sharma",
   "email": "aarav@example.com",
-  "levelTag": "UG_BTECH_IT"
+  "levelTag": "CLASS_12_MATH"
 }
 ```
 
-The returned token must be used in subsequent protected requests.
-
 ---
 
-## 5. User Profile APIs
+## 2. User Profile (`/api/profile`)
 
-### GET `/api/profile`
+### `GET /api/profile`
+Fetch the authenticated user's onboarding and academic/professional profile. **Auth:** Bearer token required.
 
-Returns the authenticated user's profile.
-
-**Authentication:** Required.
-
-**Response: 200 OK**
-
+**Response (`200 OK`):**
 ```json
 {
   "userId": 1,
@@ -168,58 +123,51 @@ Returns the authenticated user's profile.
   "email": "aarav@example.com",
   "age": 20,
   "currentStage": "UG_STUDENT",
-  "highestQualification": "Class 12",
-  "currentClassOrDegree": "B.Tech IT",
+  "highestQualification": "Class 12 (PCM)",
+  "currentClassOrDegree": "B.Tech",
   "streamOrBranch": "Information Technology",
   "currentProfession": null,
   "yearsOfExperience": 0,
-  "interests": "Java, Backend Development",
-  "skills": "Java, SQL, Spring Boot",
-  "careerGoal": "Become a Java Backend Developer",
+  "interests": "Data Science, Backend Development, Cloud Computing",
+  "skills": "Java, Python, SQL",
+  "careerGoal": "Become a Data Scientist or Backend Engineer",
   "levelTag": "UG_BTECH_IT"
 }
 ```
 
-### PUT `/api/profile`
-
-Updates the authenticated user's profile.
-
-**Authentication:** Required.
+### `PUT /api/profile`
+Update the authenticated user's profile details. Omitted (`null`) fields preserve their existing saved values, and `levelTag` is recomputed automatically. **Auth:** Bearer token required.
 
 **Request Body:**
-
 ```json
 {
   "name": "Aarav Sharma",
-  "age": 21,
+  "age": 20,
   "currentStage": "UG_STUDENT",
-  "highestQualification": "Class 12",
-  "currentClassOrDegree": "B.Tech IT",
+  "highestQualification": "Class 12 (PCM)",
+  "currentClassOrDegree": "B.Tech",
   "streamOrBranch": "Information Technology",
   "currentProfession": null,
   "yearsOfExperience": 0,
-  "interests": "Java, Backend Development, Cloud",
-  "skills": "Java, SQL, Spring Boot",
-  "careerGoal": "Become a Java Backend Developer"
+  "interests": "Data Science, AI/ML, Backend Development",
+  "skills": "Java, Python, SQL, Spring Boot",
+  "careerGoal": "Transition into Data Science or AI Engineering"
 }
 ```
 
-All fields are optional in the update DTO.
+**Response (`200 OK`):** Returns updated `ProfileResponse`.
 
-**Response:** Same structure as GET `/api/profile`.
+### `GET /api/profile/summary-report`
+Combined profile, top career matches, roadmap progress, eligible exams, recommended side incomes, and bookmark count. **Auth:** Bearer token required.
 
 ---
 
-## 6. Personalized Opportunities API
+## 3. Personalized Opportunity Explorer (`/api/opportunities`)
 
-### GET `/api/opportunities`
+### `GET /api/opportunities`
+Returns personalized educational pathways, B.Tech branches, career domains, competitive exams, career switch options, and side-income recommendations tailored to the authenticated user's profile. **Auth:** Bearer token required.
 
-Returns personalized recommendations based on the authenticated user's profile.
-
-**Authentication:** Required.
-
-**Response: 200 OK**
-
+**Response (`200 OK`):**
 ```json
 {
   "profileSummary": {
@@ -227,76 +175,34 @@ Returns personalized recommendations based on the authenticated user's profile.
     "streamOrBranch": "Information Technology",
     "levelTag": "UG_BTECH_IT"
   },
-  "recommendedPathways": [
-    {
-      "id": 1,
-      "code": "PATHWAY_CODE",
-      "type": "STAGE",
-      "title": "Example Pathway",
-      "subtitle": "Example subtitle",
-      "description": "Pathway description",
-      "levelTag": "UG_BTECH_IT",
-      "linkedBranchId": null,
-      "linkedCareerId": null,
-      "linkedExamId": null
-    }
-  ],
+  "recommendedPathways": [],
   "recommendedBranches": [],
   "recommendedCareers": [],
   "recommendedExams": [],
-  "recommendedSwitches": []
+  "recommendedSwitches": [],
+  "recommendedSideIncomes": []
 }
 ```
 
-The arrays contain the corresponding entity objects. Their contents depend on the user's profile and available database records.
-
 ---
 
-## 7. Educational Pathway APIs
+## 4. Educational Pathway Explorer (`/api/pathways`)
 
-Base path: `/api/pathways`
+Supports hierarchical tree navigation: `STAGE -> STREAM/DEGREE -> BRANCH -> CAREER_FIELD`.
 
-### GET `/api/pathways/stages`
+### `GET /api/pathways/stages`
+List all top-level pathway `STAGE` nodes. **Auth:** Public.
 
-Returns available pathway stage nodes.
+### `GET /api/pathways/start?level=CLASS_10|CLASS_12_MATH|UG_BTECH|PROFESSIONAL`
+Get starting nodes, outgoing edges, child nodes, and linked branch/career/exam metadata (`level` is optional). **Auth:** Public.
 
-**Authentication:** Not required.
-
-**Response:** Array of PathwayNode objects.
-
-### GET `/api/pathways/start`
-
-Returns starting pathway nodes.
-
-**Query parameter:**
-
-| Parameter | Required | Description |
-|---|---|---|
-| level | No | Filters starting nodes by level tag |
-
-**Example:**
-
-`GET /api/pathways/start?level=UG_BTECH_IT`
-
-**Response: 200 OK**
-
+**Response (`200 OK`):**
 ```json
 {
-  "level": "UG_BTECH_IT",
+  "level": "CLASS_10",
   "startNodes": [
     {
-      "node": {
-        "id": 1,
-        "code": "EXAMPLE_NODE",
-        "type": "STAGE",
-        "title": "Example Stage",
-        "subtitle": "Example subtitle",
-        "description": "Example description",
-        "levelTag": "UG_BTECH_IT",
-        "linkedBranchId": null,
-        "linkedCareerId": null,
-        "linkedExamId": null
-      },
+      "node": { "id": 1, "code": "CLASS_10", "type": "STAGE", "title": "Class 10 Completed", "levelTag": "CLASS_10" },
       "edges": [],
       "children": [],
       "linkedBranch": null,
@@ -307,39 +213,13 @@ Returns starting pathway nodes.
 }
 ```
 
-Each start node contains:
+### `GET /api/pathways/{nodeId}/next`
+Navigate deeper along a selected pathway node. **Auth:** Public.
 
-- node
-- edges
-- children
-- linkedBranch
-- linkedCareer
-- linkedExam
-
-### GET `/api/pathways/{nodeId}/next`
-
-Returns the next available nodes for a selected pathway node.
-
-**Example:**
-
-`GET /api/pathways/3/next`
-
-**Response: 200 OK**
-
+**Response (`200 OK`):**
 ```json
 {
-  "currentNode": {
-    "id": 3,
-    "code": "EXAMPLE_NODE",
-    "type": "DEGREE",
-    "title": "Example Degree",
-    "subtitle": "Example subtitle",
-    "description": "Example description",
-    "levelTag": "UG_BTECH_IT",
-    "linkedBranchId": null,
-    "linkedCareerId": null,
-    "linkedExamId": null
-  },
+  "currentNode": { "id": 1, "code": "CLASS_10", "type": "STAGE", "title": "Class 10 Completed" },
   "edges": [],
   "nextNodes": [],
   "linkedBranch": null,
@@ -350,391 +230,110 @@ Returns the next available nodes for a selected pathway node.
 
 ---
 
-## 8. Branch Explorer APIs
+## 5. B.Tech Branches Explorer (`/api/branches`)
 
-Base path: `/api/branches`
+### `GET /api/branches?degree=`
+List all engineering branches (optionally filtered by `degree`). **Auth:** Public.
 
-### GET `/api/branches`
+### `GET /api/branches/{id}`
+Get complete details for a branch including `careers` and `relevantExams`. **Auth:** Public.
 
-Returns available academic branches.
-
-**Optional query parameter:**
-
-| Parameter | Description |
-|---|---|
-| degree | Filters branches by degree |
-
-**Example:** `/api/branches?degree=B.Tech`
-
-**Response:** Array of Branch objects.
-
-Each Branch contains:
-
-```json
-{
-  "id": 2,
-  "code": "IT",
-  "name": "Information Technology",
-  "degreeName": "B.Tech",
-  "overview": "Branch overview",
-  "coreSubjects": "DBMS, Operating Systems, Computer Networks",
-  "higherStudyOptions": "M.Tech, MS",
-  "relevantExamCodes": "GATE"
-}
-```
-
-### GET `/api/branches/{id}`
-
-Returns detailed information about a branch.
-
-**Example:** `GET /api/branches/2`
-
-**Response: 200 OK**
-
-```json
-{
-  "id": 2,
-  "code": "IT",
-  "name": "Information Technology",
-  "degreeName": "B.Tech",
-  "overview": "Branch overview",
-  "coreSubjects": "DBMS, Operating Systems",
-  "higherStudyOptions": "M.Tech, MS",
-  "relevantExamCodes": "GATE",
-  "careers": [],
-  "relevantExams": []
-}
-```
-
-The careers and relevantExams fields contain corresponding entity objects.
-
-### GET `/api/branches/code/{code}`
-
-Returns branch details using its unique branch code.
-
-**Example:** `GET /api/branches/code/IT`
-
-**Response:** Same structure as `/api/branches/{id}`.
+### `GET /api/branches/code/{code}`
+Get complete details for a branch by case-insensitive code (e.g. `CSE`, `IT`). **Auth:** Public.
 
 ---
 
-## 9. Career Explorer APIs
+## 6. Competitive Examination Explorer (`/api/exams`)
 
-Base path: `/api/careers`
+### `GET /api/exams?category=&q=&stage=`
+List competitive examinations with optional `category`, keyword `q`, and `stage` filters. **Auth:** Public.
 
-### GET `/api/careers`
+### `GET /api/exams/eligible`
+Return exams matching the authenticated user's stage and age. **Auth:** Bearer token required.
 
-Returns available career domains.
-
-**Optional query parameters:**
-
-| Parameter | Description |
-|---|---|
-| branchCode | Filter by branch code |
-| category | Filter by career category |
-| q | Search careers |
-
-**Examples:**
-
-- `/api/careers`
-- `/api/careers?branchCode=IT`
-- `/api/careers?category=TECHNOLOGY`
-- `/api/careers?q=Backend`
-
-**Response:** Array of CareerDomain objects.
-
-Each object contains:
-
-- id
-- code
-- title
-- branchCode
-- category
-- overview
-- requiredSkills
-- jobRoles
-- averageSalaryRange
-- growthOutlook
-- eligibleLevelTags
-
-### GET `/api/careers/{id}`
-
-Returns detailed information about a career.
-
-**Example:** `/api/careers/3`
-
-**Response: 200 OK**
-
-```json
-{
-  "id": 3,
-  "code": "BACKEND",
-  "title": "Backend Development",
-  "branchCode": "IT",
-  "category": "TECHNOLOGY",
-  "overview": "Career overview",
-  "requiredSkills": "Java, SQL, Spring Boot",
-  "jobRoles": "Backend Developer, Java Developer",
-  "averageSalaryRange": "Salary range",
-  "growthOutlook": "Growth information",
-  "eligibleLevelTags": "UG_BTECH_IT",
-  "roadmapSummary": {
-    "id": 1,
-    "title": "Backend Development Roadmap",
-    "summary": "Roadmap summary",
-    "totalDuration": "6 Months",
-    "certifications": "Relevant certifications",
-    "careerOpportunities": "Career opportunities"
-  }
-}
-```
-
-### GET `/api/careers/compare`
-
-Compares multiple careers.
-
-**Required query parameter:** `ids`
-
-Provide comma-separated career IDs.
-
-**Example:** `GET /api/careers/compare?ids=2,3,4`
-
-**Response: 200 OK**
-
-Returns a JSON array of CareerCompareItem objects.
-
-```json
-[
-  {
-    "id": 2,
-    "title": "Full Stack Development",
-    "branchCode": "IT",
-    "category": "TECHNOLOGY",
-    "requiredSkills": "HTML, CSS, JavaScript",
-    "jobRoles": "Full Stack Developer",
-    "averageSalaryRange": "Salary range",
-    "growthOutlook": "Growth information",
-    "roadmapDuration": "6 Months"
-  }
-]
-```
+### `GET /api/exams/{id}`
+Get full details of a specific competitive examination. **Auth:** Public.
 
 ---
 
-## 10. Competitive Examination APIs
+## 7. College & University Explorer (`/api/colleges`)
 
-Base path: `/api/exams`
+### `GET /api/colleges?exam=&course=&location=&type=&q=`
+Search/filter colleges and universities by accepted entrance exam, course, location, institute type, or keyword. All query parameters are optional. **Auth:** Public.
 
-### GET `/api/exams`
-
-Returns available competitive examinations.
-
-**Optional query parameters:**
-
-| Parameter | Description |
-|---|---|
-| category | Filter by examination category |
-| q | Search examinations |
-
-**Examples:**
-
-- `/api/exams`
-- `/api/exams?category=ENGINEERING`
-- `/api/exams?q=GATE`
-
-**Response:** Array of Exam objects.
-
-Each object contains:
-
-- id
-- code
-- name
-- category
-- overview
-- eligibility
-- educationalRequirements
-- examPattern
-- importantSubjects
-- selectionProcess
-- preparationResources
-- officialUrl
-
-### GET `/api/exams/{id}`
-
-Returns information about a specific examination.
-
-**Example:** `/api/exams/3`
-
-**Response:** Exam object containing the fields listed above.
+### `GET /api/colleges/{id}`
+Get full details of a specific college. **Auth:** Public.
 
 ---
 
-## 11. College Explorer APIs
+## 8. Career Explorer & Comparison (`/api/careers`)
 
-Base path: `/api/colleges`
+### `GET /api/careers?branchCode=&category=&q=`
+List career domains with optional `branchCode`, `category`, and keyword `q` filters. **Auth:** Public.
 
-### GET `/api/colleges`
+### `GET /api/careers/{id}`
+Get complete career details including `roadmapSummary`. **Auth:** Public.
 
-Returns available colleges and universities.
+### `GET /api/careers/compare?ids=1,2`
+Side-by-side comparison of 2 to 4 distinct career IDs (returns a JSON array of `CareerCompareItem`). **Auth:** Public.
 
-**Optional query parameters:**
-
-| Parameter | Description |
-|---|---|
-| exam | Filter by accepted entrance examination |
-| course | Filter by course |
-| location | Filter by location |
-
-**Example:** `/api/colleges?location=Delhi`
-
-**Response:** Array of College objects.
-
-Each object contains:
-
-- id
-- name
-- location
-- coursesOffered
-- acceptedExams
-- admissionRequirements
-- approximateFees
-- placementHighlights
-- officialUrl
-
-### GET `/api/colleges/{id}`
-
-Returns details of a specific college.
-
-**Example:** `/api/colleges/1`
-
-**Response:** College object containing the fields listed above.
+### `GET /api/careers/{id}/fit`
+Compare the authenticated user's profile skills against a career's `requiredSkills` (`matchPercentage`, `matchedSkills`, `missingSkills`, `recommendation`). **Auth:** Bearer token required.
 
 ---
 
-## 12. Personalized Career Roadmap APIs
+## 9. Personalized Career Roadmap Generator (`/api/roadmaps`)
 
-Base path: `/api/roadmaps`
+### `GET /api/roadmaps/{careerId}?level=beginner|experienced`
+Fetch a structured learning roadmap for a career adapted to `beginner` or `experienced` learners. **Auth:** Optional Bearer token (`personalized: true` + `alreadyCovered` skill matching when authenticated).
 
-### GET `/api/roadmaps/{careerId}`
+### `GET /api/roadmaps/{careerId}/progress`
+Get completed roadmap steps and percentage progress for the authenticated user. **Auth:** Bearer token required.
 
-Returns the learning roadmap for a selected career.
-
-**Authentication:** Optional.
-
-**Path parameter:**
-
-| Parameter | Description |
-|---|---|
-| careerId | ID of the selected career |
-
-**Query parameter:**
-
-| Parameter | Required | Default |
-|---|---|---|
-| level | No | beginner |
-
-**Example:** `/api/roadmaps/3?level=beginner`
-
-**Response: 200 OK**
-
-```json
-{
-  "roadmapId": 1,
-  "careerId": 3,
-  "careerTitle": "Backend Development",
-  "level": "beginner",
-  "title": "Backend Development Roadmap",
-  "summary": "Roadmap summary",
-  "totalDuration": "6 Months",
-  "certifications": "Relevant certifications",
-  "careerOpportunities": "Backend Developer, Java Developer",
-  "personalized": false,
-  "steps": [
-    {
-      "id": 1,
-      "stepOrder": 1,
-      "title": "Learn Java",
-      "description": "Learn Java fundamentals and OOP.",
-      "skillsCovered": "Java, OOP",
-      "suggestedResources": "Java documentation",
-      "practicalProjects": "Build a Java application",
-      "estimatedDuration": "4 Weeks",
-      "targetLevel": "Beginner",
-      "alreadyCovered": false
-    }
-  ]
-}
-```
-
-The personalized field indicates whether the roadmap has been personalized using the authenticated user's profile.
+### `POST /api/roadmaps/{careerId}/steps/{stepId}/toggle`
+Mark or unmark a roadmap step as completed and return updated progress. **Auth:** Bearer token required.
 
 ---
 
-## 13. Career Switching APIs
+## 10. Career Switching & Alternative Pathways (`/api/switch`)
 
-Base path: `/api/switch`
-
-### GET `/api/switch/options`
-
-Returns career transition options.
-
-**Optional query parameter:**
-
-| Parameter | Description |
-|---|---|
-| fromProfession | Filter options by current profession |
-
-**Example:** `/api/switch/options?fromProfession=Software%20Developer`
-
-**Authentication:** Not required.
-
-**Response:** Array of CareerSwitchOptionResponse objects.
-
-Each object contains:
-
-- id
-- fromProfession
-- fromBackground
-- toCareerId
-- toCareerTitle
-- transferableSkills
-- skillsToAcquire
-- transitionStrategy
-- estimatedDuration
-- roadmapId
-- targetCareer
+### `GET /api/switch/options?fromProfession=`
+Discover transition pathways (returns a JSON array of `CareerSwitchOptionResponse` with `roadmapId` and `targetCareer`). **Auth:** Public.
 
 ---
 
-## 14. Error Handling
+## 11. AI Career Advisor (`/api/ai`)
 
-The backend uses HTTP status codes to communicate request results.
+### `POST /api/ai/ask`
+Ask the Gemini-powered Opt Your Path Career Advisor a question (`{ "question": "...", "contextStage": "..." }`). **Auth:** Optional Bearer token.
 
-Common status codes:
+### `POST /api/ai/action-plan`
+Generate a structured action plan (`{ "targetRole": "...", "timeframeDays": 30, "focusArea": "..." }`, `timeframeDays` 1–365). **Auth:** Optional Bearer token.
 
-| Status | Meaning |
-|---|---|
-| 200 | Request successful |
-| 201 | Resource created successfully |
-| 400 | Invalid request or validation error |
-| 401 | Authentication required or invalid credentials |
-| 403 | Access forbidden |
-| 404 | Requested resource not found |
-| 500 | Internal server error |
-
-The exact error response body depends on the exception handler.
+### `POST /api/ai/mock-interview`
+Generate 5 role-specific interview questions, or evaluate your answer when `question` + `userAnswer` are provided. **Auth:** Optional Bearer token.
 
 ---
 
-## 15. Important Implementation Notes
+## 12. Side-Income Suggestions (`/api/side-income`)
 
-1. Authentication uses JWT tokens.
-2. Passwords are stored as BCrypt hashes.
-3. The application uses stateless session management.
-4. Profile and opportunity APIs require authentication.
-5. Roadmap APIs support both authenticated and unauthenticated requests.
-6. Interests and skills are represented as strings, not JSON arrays.
-7. Career comparison returns a JSON array.
-8. Pathway APIs return structured node, edge and linked-entity information.
-9. The database uses H2 in MySQL compatibility mode.
-10. The application backend is built using Java and Spring Boot.
+### `GET /api/side-income?category=&q=`
+Browse side-income & freelance paths. **Auth:** Public.
+
+### `GET /api/side-income/recommended`
+Get top 5 side-income options ranked by the authenticated user's profile stage and skills. **Auth:** Bearer token required.
+
+---
+
+## 13. Bookmarks (`/api/bookmarks`)
+
+- `GET /api/bookmarks?type=CAREER|EXAM|COLLEGE|SIDE_INCOME` — List saved bookmarks. **Auth:** Bearer token required.
+- `POST /api/bookmarks` — Save item `{ "itemType": "CAREER", "itemId": 1 }`. **Auth:** Bearer token required.
+- `DELETE /api/bookmarks/{itemType}/{itemId}` — Remove bookmark (`204 No Content`). **Auth:** Bearer token required.
+
+---
+
+## 14. Career Aptitude Quiz (`/api/quiz`)
+
+- `GET /api/quiz/questions` — Fetch the 5-question aptitude quiz (`q1`–`q5`). **Auth:** Public.
+- `POST /api/quiz/recommend` — Submit `{ "currentStage": "CLASS_10", "answers": { "q1": "SOFTWARE", ... } }` where keys are `q1`–`q5` and values are `SOFTWARE`, `HARDWARE_CORE`, `BIO_HEALTH`, or `BUSINESS_GOVT`. **Auth:** Public.

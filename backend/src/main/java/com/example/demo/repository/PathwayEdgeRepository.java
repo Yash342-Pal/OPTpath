@@ -9,4 +9,6 @@ public interface PathwayEdgeRepository extends JpaRepository<PathwayEdge, Long> 
     List<PathwayEdge> findByFromNodeIdOrderByDisplayOrderAsc(Long fromNodeId);
 
     List<PathwayEdge> findByToNodeId(Long toNodeId);
+
+    boolean existsByFromNodeIdAndToNodeId(Long fromNodeId, Long toNodeId);
 }

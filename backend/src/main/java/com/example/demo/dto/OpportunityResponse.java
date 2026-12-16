@@ -5,6 +5,7 @@ import com.example.demo.entity.CareerDomain;
 import com.example.demo.entity.CareerSwitch;
 import com.example.demo.entity.Exam;
 import com.example.demo.entity.PathwayNode;
+import com.example.demo.entity.SideIncomeOption;
 import java.util.List;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -23,6 +24,7 @@ public class OpportunityResponse {
     private List<CareerDomain> recommendedCareers;
     private List<Exam> recommendedExams;
     private List<CareerSwitch> recommendedSwitches;
+    private List<SideIncomeOption> recommendedSideIncomes;
 
     @Data
     @NoArgsConstructor

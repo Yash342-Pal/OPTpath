@@ -135,6 +135,15 @@
                       "linkedCareerCode":  "ALL_QUANT_FINANCE"
                   },
                   {
+                      "code":  "DEGREE_BCOM",
+                      "type":  "DEGREE",
+                      "title":  "B.Com (Commerce, Accounting & Finance)",
+                      "subtitle":  "3-Year Undergraduate Commerce Degree",
+                      "description":  "Popular undergraduate option for Math and Commerce students leading to Finance, CA/CFA, Analytics, and MBA.",
+                      "levelTag":  "UG_BCOM",
+                      "linkedCareerCode":  "ALL_MANAGEMENT_MBA"
+                  },
+                  {
                       "code":  "EXAM_JEE_MAIN",
                       "type":  "EXAM",
                       "title":  "JEE Main",
@@ -326,6 +335,24 @@
                       "description":  "End-to-end web application engineering spanning responsive frontend UIs, RESTful/GraphQL backend APIs, relational/NoSQL databases, and cloud deployment.",
                       "levelTag":  "UG_BTECH_IT,UG_BTECH_CSE,UG_BCA,GRADUATE,WORKING_PROFESSIONAL",
                       "linkedCareerCode":  "IT_FULL_STACK"
+                  },
+                  {
+                      "code":  "CAREER_IT_ANALYST",
+                      "type":  "CAREER_FIELD",
+                      "title":  "Data & Business Analyst",
+                      "subtitle":  "DATA_AI - INR 5 - 18 LPA",
+                      "description":  "Transform raw business and product data into actionable insights using SQL, spreadsheets, BI dashboards, and statistical analysis.",
+                      "levelTag":  "UG_BTECH_IT,UG_BTECH_CSE,UG_BCA,UG_BSC,CLASS_12_COMMERCE,CLASS_12_MATH,GRADUATE,WORKING_PROFESSIONAL",
+                      "linkedCareerCode":  "IT_ANALYST"
+                  },
+                  {
+                      "code":  "CAREER_IT_QA_TESTER",
+                      "type":  "CAREER_FIELD",
+                      "title":  "Software Testing & QA Engineering",
+                      "subtitle":  "SOFTWARE - INR 4.5 - 18 LPA",
+                      "description":  "Ensure software quality, reliability, and performance through manual testing, automated browser/API frameworks, and CI/CD quality gates.",
+                      "levelTag":  "UG_BTECH_IT,UG_BTECH_CSE,UG_BCA,UG_BSC,GRADUATE,WORKING_PROFESSIONAL",
+                      "linkedCareerCode":  "IT_QA_TESTER"
                   },
                   {
                       "code":  "CAREER_IT_BACKEND",
@@ -1855,6 +1882,48 @@
                       "toCode":  "EXAM_CAT",
                       "relationLabel":  "Finance MBA via CAT",
                       "displayOrder":  3
+                  },
+                  {
+                      "fromCode":  "CLASS_12_MATH",
+                      "toCode":  "DEGREE_BCOM",
+                      "relationLabel":  "Commerce & Finance (B.Com)",
+                      "displayOrder":  11
+                  },
+                  {
+                      "fromCode":  "CLASS_12_COMMERCE",
+                      "toCode":  "DEGREE_BCOM",
+                      "relationLabel":  "B.Com (Accounting & Finance)",
+                      "displayOrder":  5
+                  },
+                  {
+                      "fromCode":  "DEGREE_BCOM",
+                      "toCode":  "CAREER_IT_ANALYST",
+                      "relationLabel":  "Business & Data Analytics",
+                      "displayOrder":  1
+                  },
+                  {
+                      "fromCode":  "DEGREE_BCOM",
+                      "toCode":  "CAREER_ALL_MANAGEMENT_MBA",
+                      "relationLabel":  "MBA & Finance Leadership",
+                      "displayOrder":  2
+                  },
+                  {
+                      "fromCode":  "DEGREE_BCOM",
+                      "toCode":  "EXAM_CAT",
+                      "relationLabel":  "MBA via CAT",
+                      "displayOrder":  3
+                  },
+                  {
+                      "fromCode":  "BRANCH_IT",
+                      "toCode":  "CAREER_IT_ANALYST",
+                      "relationLabel":  "Data & Business Analyst",
+                      "displayOrder":  20
+                  },
+                  {
+                      "fromCode":  "BRANCH_IT",
+                      "toCode":  "CAREER_IT_QA_TESTER",
+                      "relationLabel":  "Software Testing & QA",
+                      "displayOrder":  21
                   }
               ]
 }

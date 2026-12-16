@@ -2,11 +2,14 @@ package com.example.demo.service;
 
 import com.example.demo.dto.CareerCompareItem;
 import com.example.demo.dto.CareerDetailResponse;
+import com.example.demo.dto.CareerFitResponse;
 import com.example.demo.entity.CareerDomain;
 import com.example.demo.entity.Roadmap;
+import com.example.demo.entity.UserProfile;
 import com.example.demo.exception.ResourceNotFoundException;
 import com.example.demo.repository.CareerDomainRepository;
 import com.example.demo.repository.RoadmapRepository;
+import com.example.demo.util.SkillMatcher;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -23,6 +26,38 @@ public class CareerService {
 
     private final CareerDomainRepository careerDomainRepository;
     private final RoadmapRepository roadmapRepository;
+    private final ProfileService profileService;
+
+    @Transactional(readOnly = true)
+    public CareerFitResponse getCareerFit(Long careerId, String email) {
+        CareerDomain career = careerDomainRepository.findById(careerId)
+                .orElseThrow(() -> new ResourceNotFoundException("Career not found with id: " + careerId));
+        UserProfile profile = profileService.findProfileByEmail(email);
+        return buildCareerFit(career, profile.getSkills());
+    }
+
+    public CareerFitResponse buildCareerFit(CareerDomain career, String userSkills) {
+        SkillMatcher.SkillMatchResult match = SkillMatcher.evaluateFit(career.getRequiredSkills(), userSkills);
+        String recommendation;
+        if (userSkills == null || userSkills.isBlank()) {
+            recommendation = "Add your current skills in Profile to calculate an accurate skill-gap score.";
+        } else if (match.matchPercentage() >= 70) {
+            recommendation = "Strong match! Focus on building portfolio projects and mock interviews.";
+        } else if (match.matchPercentage() >= 35) {
+            recommendation = "Good foundation. Follow the career roadmap to close your remaining skill gaps.";
+        } else {
+            recommendation = "Starting fresh — begin with Step 1 of the beginner roadmap to build core skills.";
+        }
+        return CareerFitResponse.builder()
+                .careerId(career.getId())
+                .careerCode(career.getCode())
+                .careerTitle(career.getTitle())
+                .matchPercentage(match.matchPercentage())
+                .matchedSkills(match.matchedSkills())
+                .missingSkills(match.missingSkills())
+                .recommendation(recommendation)
+                .build();
+    }
 
     @Transactional(readOnly = true)
     public List<CareerDomain> getCareers(String branchCode, String category, String query) {

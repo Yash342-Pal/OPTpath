@@ -17,11 +17,37 @@ public class CollegeService {
 
     @Transactional(readOnly = true)
     public List<College> getColleges(String exam, String course, String location) {
+        return getColleges(exam, course, location, null, null);
+    }
+
+    @Transactional(readOnly = true)
+    public List<College> getColleges(String exam, String course, String location, String type, String query) {
         return collegeRepository.findAll().stream()
                 .filter(c -> matchesFilter(c.getAcceptedExams(), exam))
                 .filter(c -> matchesFilter(c.getCoursesOffered(), course))
                 .filter(c -> matchesFilter(c.getLocation(), location))
+                .filter(c -> matchesType(c, type))
+                .filter(c -> matchesKeyword(c, query))
                 .toList();
+    }
+
+    private boolean matchesType(College college, String type) {
+        if (type == null || type.isBlank()) {
+            return true;
+        }
+        String t = type.trim().toLowerCase(Locale.ROOT);
+        return matchesFilter(college.getName(), t) || matchesFilter(college.getPlacementHighlights(), t);
+    }
+
+    private boolean matchesKeyword(College college, String query) {
+        if (query == null || query.isBlank()) {
+            return true;
+        }
+        String q = query.trim().toLowerCase(Locale.ROOT);
+        return matchesFilter(college.getName(), q)
+                || matchesFilter(college.getLocation(), q)
+                || matchesFilter(college.getCoursesOffered(), q)
+                || matchesFilter(college.getAcceptedExams(), q);
     }
 
     @Transactional(readOnly = true)

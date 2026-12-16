@@ -610,5 +610,29 @@
     "averageSalaryRange": "INR 12 - 38 LPA",
     "growthOutlook": "High-compensation roles in investment banks, hedge funds, FinTechs, and global markets.",
     "eligibleLevelTags": "CLASS_12_MATH,CLASS_12_COMMERCE,UG_BTECH_CSE,UG_BTECH_IT,GRADUATE,WORKING_PROFESSIONAL"
+  },
+  {
+    "code": "IT_ANALYST",
+    "title": "Data & Business Analyst",
+    "branchCode": "IT",
+    "category": "DATA_AI",
+    "overview": "Transform raw business and product data into actionable insights using SQL, spreadsheets, BI dashboards, and statistical analysis to drive strategic decisions.",
+    "requiredSkills": "SQL, Microsoft Excel, Power BI / Tableau, Python (Pandas), Statistics, Business Communication, A/B Testing",
+    "jobRoles": "Data Analyst, Business Analyst, Product Analyst, Operations Analyst",
+    "averageSalaryRange": "INR 5 - 18 LPA",
+    "growthOutlook": "High cross-industry demand in e-commerce, FinTech, consulting, SaaS, and banking.",
+    "eligibleLevelTags": "UG_BTECH_IT,UG_BTECH_CSE,UG_BCA,UG_BSC,CLASS_12_COMMERCE,CLASS_12_MATH,GRADUATE,WORKING_PROFESSIONAL"
+  },
+  {
+    "code": "IT_QA_TESTER",
+    "title": "Software Testing & QA Engineering",
+    "branchCode": "IT",
+    "category": "SOFTWARE",
+    "overview": "Ensure software quality, reliability, and performance by designing test plans, automating browser/API tests, and building CI/CD quality gates.",
+    "requiredSkills": "Manual Testing, Selenium / Playwright, Java / Python, REST Assured / Postman, JUnit / TestNG, SQL, CI/CD, Git",
+    "jobRoles": "QA Engineer, Software Tester, SDET (Software Development Engineer in Test), Automation Test Engineer",
+    "averageSalaryRange": "INR 4.5 - 18 LPA",
+    "growthOutlook": "Steady demand across every product and service company, with rapid growth in test automation and SDET roles.",
+    "eligibleLevelTags": "UG_BTECH_IT,UG_BTECH_CSE,UG_BCA,UG_BSC,GRADUATE,WORKING_PROFESSIONAL"
   }
 ]
