@@ -42,9 +42,13 @@ public class PathwayService {
     @Transactional(readOnly = true)
     public PathwayStartResponse startPathway(String level) {
         List<PathwayNode> startNodes;
-        if (level == null || level.isBlank()) {
-            startNodes = pathwayNodeRepository.findByType("STAGE");
-        } else {
+       if (level == null
+        || level.isBlank()
+        || "EXPLORER".equalsIgnoreCase(level.trim())) {
+
+    startNodes = pathwayNodeRepository.findByType("STAGE");
+
+}else {
             String normalized = level.trim().toUpperCase(Locale.ROOT);
             Map<Long, PathwayNode> matched = new LinkedHashMap<>();
 

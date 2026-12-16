@@ -1,45 +1,59 @@
-# Opt Your Path — Frontend REST API Contract
+﻿# OPT YOUR PATH - Backend REST API Contract
 
-**Base URL:** `http://localhost:8080`  
-**Swagger UI:** `http://localhost:8080/swagger-ui.html`  
-**OpenAPI Spec:** `http://localhost:8080/v3/api-docs`  
-**H2 Console:** `http://localhost:8080/h2-console` (JDBC URL: `jdbc:h2:file:./data/optyourpath_db;MODE=MySQL;DB_CLOSE_DELAY=-1;AUTO_SERVER=TRUE`, User: `sa`, Password: empty)
+## 1. Base Configuration
 
----
+**Base URL:** `http://localhost:8080`
 
-## Authentication & Headers
+**Content-Type:** `application/json`
 
-- **Content-Type:** `application/json`
-- **Authorization Header (for authenticated endpoints):**
-  ```http
-  Authorization: Bearer <jwt_token>
-  ```
+**Database:** H2 (MySQL compatibility mode)
 
-## Standard Error Response Format
+**H2 JDBC URL:**
+`jdbc:h2:file:./data/optyourpath_db;MODE=MySQL;DB_CLOSE_DELAY=-1`
 
-All error responses (`400`, `404`, `500`) follow this JSON shape:
+## 2. Authentication
 
-```json
-{
-  "timestamp": "2026-12-15T11:45:00Z",
-  "status": 400,
-  "error": "Bad Request",
-  "message": "Validation failed",
-  "fieldErrors": {
-    "email": "must be a well-formed email address"
-  }
-}
+The application uses JWT-based authentication.
+
+For protected endpoints, include:
+
+```http
+Authorization: Bearer <jwt_token>
 ```
-*(Note: `fieldErrors` is included only for `400` validation errors from `MethodArgumentNotValidException`.)*
+
+### Public endpoints
+
+- `GET /api/health`
+- `POST /api/auth/register`
+- `POST /api/auth/login`
+- All GET endpoints under `/api/pathways`
+- All GET endpoints under `/api/branches`
+- All GET endpoints under `/api/exams`
+- All GET endpoints under `/api/colleges`
+- All GET endpoints under `/api/careers`
+- All GET endpoints under `/api/roadmaps`
+- All GET endpoints under `/api/switch`
+
+### Protected endpoints
+
+- `GET /api/profile`
+- `PUT /api/profile`
+- `GET /api/opportunities`
+
+These endpoints require a valid JWT token.
 
 ---
 
-## 0. Health Check
+## 3. Health Check
 
-### `GET /api/health`
-Check backend and database status.
+### GET `/api/health`
 
-**Response (`200 OK`):**
+Checks backend availability.
+
+**Authentication:** Not required.
+
+**Response: 200 OK**
+
 ```json
 {
   "status": "UP",
@@ -50,41 +64,68 @@ Check backend and database status.
 
 ---
 
-## 1. Authentication (`/api/auth`)
+## 4. Authentication APIs
 
-### `POST /api/auth/register`
-Register a new user account and receive a JWT token.
+### POST `/api/auth/register`
+
+Registers a new user and returns a JWT token.
+
+**Authentication:** Not required.
 
 **Request Body:**
+
 ```json
 {
   "name": "Aarav Sharma",
   "email": "aarav@example.com",
   "password": "Password@123",
-  "age": 18,
-  "currentStatus": "CLASS_12_MATH"
+  "age": 20,
+  "currentStage": "UG_STUDENT",
+  "highestQualification": "Class 12",
+  "currentClassOrDegree": "B.Tech IT",
+  "streamOrBranch": "Information Technology",
+  "currentProfession": null,
+  "yearsOfExperience": 0,
+  "interests": "Java, Backend Development",
+  "skills": "Java, SQL",
+  "careerGoal": "Become a Java Backend Developer"
 }
 ```
 
-**Response (`201 Created`):**
+**Required fields:**
+
+- name
+- email
+- password
+
+**Validation:**
+
+- Name cannot be blank.
+- Email must be valid.
+- Password must contain at least 6 characters.
+
+Other registration fields are optional.
+
+**Response: 201 Created**
+
 ```json
 {
-  "token": "eyJhbGciOiJIUzI1NiJ9...",
-  "tokenType": "Bearer",
-  "expiresInMs": 86400000,
-  "user": {
-    "id": 1,
-    "name": "Aarav Sharma",
-    "email": "aarav@example.com",
-    "currentStatus": "CLASS_12_MATH"
-  }
+  "token": "<jwt_token>",
+  "userId": 1,
+  "name": "Aarav Sharma",
+  "email": "aarav@example.com",
+  "levelTag": "UG_BTECH_IT"
 }
 ```
 
-### `POST /api/auth/login`
-Authenticate an existing user and receive a JWT token.
+### POST `/api/auth/login`
+
+Authenticates an existing user.
+
+**Authentication:** Not required.
 
 **Request Body:**
+
 ```json
 {
   "email": "aarav@example.com",
@@ -92,636 +133,608 @@ Authenticate an existing user and receive a JWT token.
 }
 ```
 
-**Response (`200 OK`):**
+Both fields are required. Email must be valid.
+
+**Response: 200 OK**
+
 ```json
 {
-  "token": "eyJhbGciOiJIUzI1NiJ9...",
-  "tokenType": "Bearer",
-  "expiresInMs": 86400000,
-  "user": {
-    "id": 1,
-    "name": "Aarav Sharma",
-    "email": "aarav@example.com",
-    "currentStatus": "CLASS_12_MATH"
-  }
+  "token": "<jwt_token>",
+  "userId": 1,
+  "name": "Aarav Sharma",
+  "email": "aarav@example.com",
+  "levelTag": "UG_BTECH_IT"
 }
 ```
+
+The returned token must be used in subsequent protected requests.
 
 ---
 
-## 2. User Profile (`/api/profile`)
+## 5. User Profile APIs
 
-### `GET /api/profile`
-Fetch the authenticated user's onboarding and academic/professional profile.  
-**Auth:** Bearer token required.
+### GET `/api/profile`
 
-**Response (`200 OK`):**
+Returns the authenticated user's profile.
+
+**Authentication:** Required.
+
+**Response: 200 OK**
+
 ```json
 {
-  "id": 1,
+  "userId": 1,
   "name": "Aarav Sharma",
   "email": "aarav@example.com",
   "age": 20,
-  "currentStatus": "UG_BTECH",
-  "highestQualification": "Class 12 (PCM)",
-  "currentCourseOrProfession": "B.Tech Information Technology",
-  "streamOrSpecialization": "Information Technology",
-  "interests": ["Data Science", "Backend Development", "Cloud Computing"],
-  "skills": ["Java", "Python", "SQL"],
-  "experienceYears": 0,
-  "careerGoals": "Become a Data Scientist or Backend Engineer"
+  "currentStage": "UG_STUDENT",
+  "highestQualification": "Class 12",
+  "currentClassOrDegree": "B.Tech IT",
+  "streamOrBranch": "Information Technology",
+  "currentProfession": null,
+  "yearsOfExperience": 0,
+  "interests": "Java, Backend Development",
+  "skills": "Java, SQL, Spring Boot",
+  "careerGoal": "Become a Java Backend Developer",
+  "levelTag": "UG_BTECH_IT"
 }
 ```
 
-### `PUT /api/profile`
-Update the authenticated user's profile details.  
-**Auth:** Bearer token required.
+### PUT `/api/profile`
+
+Updates the authenticated user's profile.
+
+**Authentication:** Required.
 
 **Request Body:**
+
 ```json
 {
   "name": "Aarav Sharma",
-  "age": 20,
-  "currentStatus": "UG_BTECH",
-  "highestQualification": "Class 12 (PCM)",
-  "currentCourseOrProfession": "B.Tech Information Technology",
-  "streamOrSpecialization": "Information Technology",
-  "interests": ["Data Science", "AI/ML", "Backend Development"],
-  "skills": ["Java", "Python", "SQL", "Spring Boot"],
-  "experienceYears": 0,
-  "careerGoals": "Transition into Data Science or AI Engineering"
+  "age": 21,
+  "currentStage": "UG_STUDENT",
+  "highestQualification": "Class 12",
+  "currentClassOrDegree": "B.Tech IT",
+  "streamOrBranch": "Information Technology",
+  "currentProfession": null,
+  "yearsOfExperience": 0,
+  "interests": "Java, Backend Development, Cloud",
+  "skills": "Java, SQL, Spring Boot",
+  "careerGoal": "Become a Java Backend Developer"
 }
 ```
 
-**Response (`200 OK`):**
-```json
-{
-  "id": 1,
-  "name": "Aarav Sharma",
-  "email": "aarav@example.com",
-  "age": 20,
-  "currentStatus": "UG_BTECH",
-  "highestQualification": "Class 12 (PCM)",
-  "currentCourseOrProfession": "B.Tech Information Technology",
-  "streamOrSpecialization": "Information Technology",
-  "interests": ["Data Science", "AI/ML", "Backend Development"],
-  "skills": ["Java", "Python", "SQL", "Spring Boot"],
-  "experienceYears": 0,
-  "careerGoals": "Transition into Data Science or AI Engineering"
-}
-```
+All fields are optional in the update DTO.
+
+**Response:** Same structure as GET `/api/profile`.
 
 ---
 
-## 3. Personalized Opportunity Explorer (`/api/opportunities`)
+## 6. Personalized Opportunities API
 
-### `GET /api/opportunities`
-Returns personalized educational pathways, competitive exams, and career opportunities tailored to the authenticated user's profile (or query filters when exploring).  
-**Auth:** Bearer token required.
+### GET `/api/opportunities`
 
-**Response (`200 OK`):**
+Returns personalized recommendations based on the authenticated user's profile.
+
+**Authentication:** Required.
+
+**Response: 200 OK**
+
 ```json
 {
   "profileSummary": {
-    "currentStatus": "CLASS_12_MATH",
-    "streamOrSpecialization": "Science (Mathematics)",
-    "interests": ["Software", "Management"]
+    "currentStage": "UG_STUDENT",
+    "streamOrBranch": "Information Technology",
+    "levelTag": "UG_BTECH_IT"
   },
   "recommendedPathways": [
     {
-      "nodeId": 10,
-      "title": "B.Tech / B.E. Engineering",
-      "nodeType": "DEGREE",
-      "description": "4-year undergraduate engineering degree across specialized branches."
-    },
-    {
-      "nodeId": 11,
-      "title": "Integrated Management (IPM / BBA + MBA)",
-      "nodeType": "DEGREE",
-      "description": "Direct pathway into management and IIM programs after Class 12."
+      "id": 1,
+      "code": "PATHWAY_CODE",
+      "type": "STAGE",
+      "title": "Example Pathway",
+      "subtitle": "Example subtitle",
+      "description": "Pathway description",
+      "levelTag": "UG_BTECH_IT",
+      "linkedBranchId": null,
+      "linkedCareerId": null,
+      "linkedExamId": null
     }
   ],
-  "recommendedExams": [
+  "recommendedBranches": [],
+  "recommendedCareers": [],
+  "recommendedExams": [],
+  "recommendedSwitches": []
+}
+```
+
+The arrays contain the corresponding entity objects. Their contents depend on the user's profile and available database records.
+
+---
+
+## 7. Educational Pathway APIs
+
+Base path: `/api/pathways`
+
+### GET `/api/pathways/stages`
+
+Returns available pathway stage nodes.
+
+**Authentication:** Not required.
+
+**Response:** Array of PathwayNode objects.
+
+### GET `/api/pathways/start`
+
+Returns starting pathway nodes.
+
+**Query parameter:**
+
+| Parameter | Required | Description |
+|---|---|---|
+| level | No | Filters starting nodes by level tag |
+
+**Example:**
+
+`GET /api/pathways/start?level=UG_BTECH_IT`
+
+**Response: 200 OK**
+
+```json
+{
+  "level": "UG_BTECH_IT",
+  "startNodes": [
     {
-      "id": 1,
-      "name": "JEE Main",
-      "category": "ENGINEERING",
-      "eligibilitySummary": "Class 12 with Physics, Chemistry, and Mathematics"
-    },
-    {
-      "id": 5,
-      "name": "NDA & NA",
-      "category": "DEFENCE",
-      "eligibilitySummary": "Class 12 (PCM required for Air Force & Navy)"
-    }
-  ],
-  "recommendedCareers": [
-    {
-      "id": 1,
-      "title": "Data Scientist",
-      "domain": "Data & AI",
-      "matchReason": "Matches Mathematics background and analytical interests"
-    },
-    {
-      "id": 2,
-      "title": "Full Stack Developer",
-      "domain": "Software Engineering",
-      "matchReason": "Strong demand for B.Tech / BCA graduates"
+      "node": {
+        "id": 1,
+        "code": "EXAMPLE_NODE",
+        "type": "STAGE",
+        "title": "Example Stage",
+        "subtitle": "Example subtitle",
+        "description": "Example description",
+        "levelTag": "UG_BTECH_IT",
+        "linkedBranchId": null,
+        "linkedCareerId": null,
+        "linkedExamId": null
+      },
+      "edges": [],
+      "children": [],
+      "linkedBranch": null,
+      "linkedCareer": null,
+      "linkedExam": null
     }
   ]
+}
+```
+
+Each start node contains:
+
+- node
+- edges
+- children
+- linkedBranch
+- linkedCareer
+- linkedExam
+
+### GET `/api/pathways/{nodeId}/next`
+
+Returns the next available nodes for a selected pathway node.
+
+**Example:**
+
+`GET /api/pathways/3/next`
+
+**Response: 200 OK**
+
+```json
+{
+  "currentNode": {
+    "id": 3,
+    "code": "EXAMPLE_NODE",
+    "type": "DEGREE",
+    "title": "Example Degree",
+    "subtitle": "Example subtitle",
+    "description": "Example description",
+    "levelTag": "UG_BTECH_IT",
+    "linkedBranchId": null,
+    "linkedCareerId": null,
+    "linkedExamId": null
+  },
+  "edges": [],
+  "nextNodes": [],
+  "linkedBranch": null,
+  "linkedCareer": null,
+  "linkedExam": null
 }
 ```
 
 ---
 
-## 4. Educational Pathway Explorer (`/api/pathways`)
+## 8. Branch Explorer APIs
 
-Supports hierarchical tree navigation: `STAGE -> STREAM/DEGREE -> BRANCH -> CAREER_FIELD`.
+Base path: `/api/branches`
 
-### `GET /api/pathways/start?level=CLASS_10|CLASS_12_MATH|UG_BTECH|PROFESSIONAL`
-Get the starting node and immediate next options for a given academic/career level.
+### GET `/api/branches`
 
-**Allowed `level` values:** `CLASS_10`, `CLASS_12_MATH`, `UG_BTECH`, `PROFESSIONAL`
+Returns available academic branches.
 
-**Example Request:** `GET /api/pathways/start?level=CLASS_10`
+**Optional query parameter:**
 
-**Response (`200 OK`):**
-```json
-{
-  "currentNode": {
-    "id": 1,
-    "code": "CLASS_10",
-    "title": "Class 10 Completed",
-    "nodeType": "STAGE",
-    "description": "Select your Class 11–12 stream or vocational pathway."
-  },
-  "nextOptions": [
-    {
-      "id": 2,
-      "code": "STREAM_PCM",
-      "title": "Science (Mathematics)",
-      "nodeType": "STREAM",
-      "description": "Physics, Chemistry, Mathematics — opens Engineering, Defence, Data Science, Architecture, and Finance.",
-      "hasChildren": true
-    },
-    {
-      "id": 3,
-      "code": "STREAM_PCB",
-      "title": "Science (Biology)",
-      "nodeType": "STREAM",
-      "description": "Physics, Chemistry, Biology — opens Medical, Biotechnology, Life Sciences, and Healthcare.",
-      "hasChildren": true
-    },
-    {
-      "id": 4,
-      "code": "STREAM_PCMB",
-      "title": "Science (Mathematics + Biology)",
-      "nodeType": "STREAM",
-      "description": "Keeps both Engineering and Medical/Biotech options open.",
-      "hasChildren": true
-    },
-    {
-      "id": 5,
-      "code": "STREAM_COMMERCE",
-      "title": "Commerce",
-      "nodeType": "STREAM",
-      "description": "Accountancy, Economics, Business Studies — opens CA, Finance, Management, and Economics.",
-      "hasChildren": true
-    },
-    {
-      "id": 6,
-      "code": "STREAM_HUMANITIES",
-      "title": "Humanities / Arts",
-      "nodeType": "STREAM",
-      "description": "Political Science, History, Psychology, Sociology — opens Law, Civil Services, Design, and Media.",
-      "hasChildren": true
-    }
-  ]
-}
-```
+| Parameter | Description |
+|---|---|
+| degree | Filters branches by degree |
 
-### `GET /api/pathways/{nodeId}/next`
-Navigate deeper along a selected pathway node (`STAGE -> STREAM/DEGREE -> BRANCH -> CAREER_FIELD`).
+**Example:** `/api/branches?degree=B.Tech`
 
-**Example Request:** `GET /api/pathways/10/next` (where `10` is `B.Tech` DEGREE node)
+**Response:** Array of Branch objects.
 
-**Response (`200 OK`):**
-```json
-{
-  "currentNode": {
-    "id": 10,
-    "code": "DEGREE_BTECH",
-    "title": "B.Tech / B.E. Engineering",
-    "nodeType": "DEGREE",
-    "description": "4-year undergraduate engineering degree."
-  },
-  "breadcrumbs": [
-    { "id": 1, "title": "Class 12 (Mathematics)", "nodeType": "STAGE" },
-    { "id": 10, "title": "B.Tech / B.E. Engineering", "nodeType": "DEGREE" }
-  ],
-  "nextOptions": [
-    {
-      "id": 21,
-      "code": "BRANCH_IT",
-      "title": "Information Technology (IT)",
-      "nodeType": "BRANCH",
-      "branchId": 2,
-      "description": "Software systems, web platforms, databases, cloud, and cybersecurity.",
-      "hasChildren": true
-    },
-    {
-      "id": 22,
-      "code": "BRANCH_CSE",
-      "title": "Computer Science & Engineering (CSE)",
-      "nodeType": "BRANCH",
-      "branchId": 1,
-      "description": "Algorithms, systems programming, AI/ML, and distributed computing.",
-      "hasChildren": true
-    }
-  ]
-}
-```
+Each Branch contains:
 
----
-
-## 5. B.Tech Branches Explorer (`/api/branches`)
-
-### `GET /api/branches`
-List all B.Tech branches with their core subjects, relevant exams, and associated career fields.
-
-**Response (`200 OK`):**
-```json
-[
-  {
-    "id": 1,
-    "code": "CSE",
-    "name": "Computer Science & Engineering",
-    "description": "Focuses on computation, algorithms, software engineering, and intelligent systems.",
-    "coreSubjects": [
-      "Data Structures & Algorithms",
-      "Operating Systems",
-      "Database Management Systems",
-      "Computer Networks",
-      "Software Engineering"
-    ],
-    "relevantExams": ["JEE Main", "JEE Advanced", "GATE (CS)"],
-    "careerFields": [
-      { "id": 1, "title": "Data Scientist", "domain": "Data & AI" },
-      { "id": 2, "title": "Full Stack Developer", "domain": "Software Engineering" },
-      { "id": 3, "title": "Cloud & DevOps Engineer", "domain": "Cloud & Infrastructure" }
-    ]
-  },
-  {
-    "id": 2,
-    "code": "IT",
-    "name": "Information Technology",
-    "description": "Focuses on enterprise software, web technologies, databases, networking, and security.",
-    "coreSubjects": [
-      "Object-Oriented Programming",
-      "Web Technologies",
-      "DBMS",
-      "Information Security",
-      "Cloud Computing"
-    ],
-    "relevantExams": ["JEE Main", "GATE (CS/IT)"],
-    "careerFields": [
-      { "id": 2, "title": "Full Stack Developer", "domain": "Software Engineering" },
-      { "id": 4, "title": "Cybersecurity Analyst", "domain": "Security" },
-      { "id": 5, "title": "Backend Developer", "domain": "Software Engineering" }
-    ]
-  }
-]
-```
-
-### `GET /api/branches/{id}`
-Get complete details for a single B.Tech branch including core subjects, relevant exams, and all career fields.
-
-**Response (`200 OK`):**
 ```json
 {
   "id": 2,
   "code": "IT",
   "name": "Information Technology",
-  "description": "Focuses on enterprise software, web technologies, databases, networking, and security.",
-  "duration": "4 Years (8 Semesters)",
-  "coreSubjects": [
-    "Data Structures & Algorithms",
-    "Object-Oriented Programming",
-    "Database Management Systems",
-    "Computer Networks",
-    "Web Technologies",
-    "Information Security"
-  ],
-  "relevantExams": [
-    { "id": 1, "name": "JEE Main", "purpose": "Undergraduate Admission" },
-    { "id": 3, "name": "GATE", "purpose": "M.Tech / PSU Recruitment" }
-  ],
-  "careerFields": [
-    {
-      "id": 2,
-      "title": "Full Stack Developer",
-      "domain": "Software Engineering",
-      "summary": "Build end-to-end web applications across frontend, backend, and databases."
-    },
-    {
-      "id": 1,
-      "title": "Data Scientist",
-      "domain": "Data & AI",
-      "summary": "Analyze complex datasets and build predictive ML models."
-    },
-    {
-      "id": 4,
-      "title": "Cybersecurity Analyst",
-      "domain": "Security",
-      "summary": "Protect networks, applications, and cloud infrastructure from threats."
-    }
-  ]
+  "degreeName": "B.Tech",
+  "overview": "Branch overview",
+  "coreSubjects": "DBMS, Operating Systems, Computer Networks",
+  "higherStudyOptions": "M.Tech, MS",
+  "relevantExamCodes": "GATE"
 }
 ```
 
----
+### GET `/api/branches/{id}`
 
-## 6. Competitive Examination Explorer (`/api/exams`)
+Returns detailed information about a branch.
 
-### `GET /api/exams`
-List all competitive examinations (optionally filterable by category or target stage).
+**Example:** `GET /api/branches/2`
 
-**Response (`200 OK`):**
-```json
-[
-  {
-    "id": 1,
-    "name": "JEE Main",
-    "category": "ENGINEERING",
-    "conductingBody": "National Testing Agency (NTA)",
-    "targetLevel": "CLASS_12_MATH",
-    "eligibilitySummary": "Class 12 pass/appearing with Physics, Chemistry, and Mathematics",
-    "officialWebsite": "https://jeemain.nta.nic.in"
-  },
-  {
-    "id": 3,
-    "name": "GATE",
-    "category": "ENGINEERING",
-    "conductingBody": "IITs / IISc",
-    "targetLevel": "UG_BTECH",
-    "eligibilitySummary": "3rd year or graduate in Engineering / Technology / Science",
-    "officialWebsite": "https://gate2026.iitg.ac.in"
-  },
-  {
-    "id": 4,
-    "name": "CAT",
-    "category": "MANAGEMENT",
-    "conductingBody": "IIMs",
-    "targetLevel": "GRADUATE",
-    "eligibilitySummary": "Bachelor's degree with at least 50% marks (45% for reserved categories)",
-    "officialWebsite": "https://iimcat.ac.in"
-  }
-]
-```
+**Response: 200 OK**
 
-### `GET /api/exams/{id}`
-Get full details of a specific competitive examination.
-
-**Response (`200 OK`):**
 ```json
 {
-  "id": 1,
-  "name": "JEE Main",
-  "category": "ENGINEERING",
-  "conductingBody": "National Testing Agency (NTA)",
-  "overview": "National-level entrance examination for admission to NITs, IIITs, CFTIs, and eligibility for JEE Advanced.",
-  "eligibilityCriteria": "Passed or appearing in Class 12 with Physics, Chemistry, and Mathematics.",
-  "educationalRequirements": "10+2 with PCM",
-  "examPattern": "Computer Based Test (CBT), 3 hours, 75 questions (300 marks) across Physics, Chemistry, Mathematics.",
-  "importantSubjects": ["Physics", "Chemistry", "Mathematics"],
-  "selectionProcess": "JEE Main NTA Score followed by JoSAA / CSAB centralized counselling.",
-  "preparationResources": [
-    "NCERT Class 11 & 12 Physics, Chemistry, Mathematics",
-    "NTA Abhyas Mock Tests",
-    "Previous Year Question Papers"
-  ],
-  "officialWebsite": "https://jeemain.nta.nic.in"
+  "id": 2,
+  "code": "IT",
+  "name": "Information Technology",
+  "degreeName": "B.Tech",
+  "overview": "Branch overview",
+  "coreSubjects": "DBMS, Operating Systems",
+  "higherStudyOptions": "M.Tech, MS",
+  "relevantExamCodes": "GATE",
+  "careers": [],
+  "relevantExams": []
 }
 ```
 
+The careers and relevantExams fields contain corresponding entity objects.
+
+### GET `/api/branches/code/{code}`
+
+Returns branch details using its unique branch code.
+
+**Example:** `GET /api/branches/code/IT`
+
+**Response:** Same structure as `/api/branches/{id}`.
+
 ---
 
-## 7. College & University Explorer (`/api/colleges`)
+## 9. Career Explorer APIs
 
-### `GET /api/colleges?exam=&course=`
-Search/filter colleges and universities by accepted entrance exam and/or course name. Both query parameters are optional.
+Base path: `/api/careers`
 
-**Example Request:** `GET /api/colleges?exam=JEE%20Main&course=B.Tech`
+### GET `/api/careers`
 
-**Response (`200 OK`):**
+Returns available career domains.
+
+**Optional query parameters:**
+
+| Parameter | Description |
+|---|---|
+| branchCode | Filter by branch code |
+| category | Filter by career category |
+| q | Search careers |
+
+**Examples:**
+
+- `/api/careers`
+- `/api/careers?branchCode=IT`
+- `/api/careers?category=TECHNOLOGY`
+- `/api/careers?q=Backend`
+
+**Response:** Array of CareerDomain objects.
+
+Each object contains:
+
+- id
+- code
+- title
+- branchCode
+- category
+- overview
+- requiredSkills
+- jobRoles
+- averageSalaryRange
+- growthOutlook
+- eligibleLevelTags
+
+### GET `/api/careers/{id}`
+
+Returns detailed information about a career.
+
+**Example:** `/api/careers/3`
+
+**Response: 200 OK**
+
+```json
+{
+  "id": 3,
+  "code": "BACKEND",
+  "title": "Backend Development",
+  "branchCode": "IT",
+  "category": "TECHNOLOGY",
+  "overview": "Career overview",
+  "requiredSkills": "Java, SQL, Spring Boot",
+  "jobRoles": "Backend Developer, Java Developer",
+  "averageSalaryRange": "Salary range",
+  "growthOutlook": "Growth information",
+  "eligibleLevelTags": "UG_BTECH_IT",
+  "roadmapSummary": {
+    "id": 1,
+    "title": "Backend Development Roadmap",
+    "summary": "Roadmap summary",
+    "totalDuration": "6 Months",
+    "certifications": "Relevant certifications",
+    "careerOpportunities": "Career opportunities"
+  }
+}
+```
+
+### GET `/api/careers/compare`
+
+Compares multiple careers.
+
+**Required query parameter:** `ids`
+
+Provide comma-separated career IDs.
+
+**Example:** `GET /api/careers/compare?ids=2,3,4`
+
+**Response: 200 OK**
+
+Returns a JSON array of CareerCompareItem objects.
+
 ```json
 [
-  {
-    "id": 1,
-    "name": "National Institute of Technology (NIT) Trichy",
-    "location": "Tiruchirappalli, Tamil Nadu",
-    "courses": ["B.Tech CSE", "B.Tech IT", "B.Tech ECE", "M.Tech"],
-    "examsAccepted": ["JEE Main", "GATE"],
-    "admissionRequirements": "Class 12 (PCM) with >=75% or top 20 percentile + JEE Main rank via JoSAA",
-    "approximateFees": "INR 1.6L - 1.8L per year",
-    "placementInfo": "Median package ~INR 15-18 LPA for CSE/IT",
-    "officialWebsite": "https://www.nitt.edu"
-  },
   {
     "id": 2,
-    "name": "IIIT Hyderabad",
-    "location": "Hyderabad, Telangana",
-    "courses": ["B.Tech CSE", "B.Tech ECE"],
-    "examsAccepted": ["JEE Main", "UGEE"],
-    "admissionRequirements": "Class 12 (PCM) + JEE Main percentile or IIIT-H UGEE",
-    "approximateFees": "INR 4.0L per year",
-    "placementInfo": "Strong product & AI research placements",
-    "officialWebsite": "https://www.iiit.ac.in"
+    "title": "Full Stack Development",
+    "branchCode": "IT",
+    "category": "TECHNOLOGY",
+    "requiredSkills": "HTML, CSS, JavaScript",
+    "jobRoles": "Full Stack Developer",
+    "averageSalaryRange": "Salary range",
+    "growthOutlook": "Growth information",
+    "roadmapDuration": "6 Months"
   }
 ]
 ```
 
 ---
 
-## 8. Career Explorer & Comparison (`/api/careers`)
+## 10. Competitive Examination APIs
 
-### `GET /api/careers`
-List all available career domains and roles.
+Base path: `/api/exams`
 
-**Response (`200 OK`):**
-```json
-[
-  {
-    "id": 1,
-    "title": "Data Scientist",
-    "domain": "Data & AI",
-    "summary": "Extract insights from data and build statistical and machine learning models.",
-    "entryQualification": "B.Tech / B.Sc / BCA / Quantitative Degree",
-    "averageSalaryRange": "INR 8 - 22 LPA",
-    "demandLevel": "HIGH"
-  },
-  {
-    "id": 2,
-    "title": "Full Stack Developer",
-    "domain": "Software Engineering",
-    "summary": "Design and build frontend interfaces, backend APIs, and database layers.",
-    "entryQualification": "B.Tech / BCA / B.Sc CS / Equivalent Portfolio",
-    "averageSalaryRange": "INR 6 - 18 LPA",
-    "demandLevel": "HIGH"
-  }
-]
-```
+### GET `/api/exams`
 
-### `GET /api/careers/{id}`
-Get complete details for a single career option.
+Returns available competitive examinations.
 
-**Response (`200 OK`):**
-```json
-{
-  "id": 1,
-  "title": "Data Scientist",
-  "domain": "Data & AI",
-  "summary": "Extract insights from data and build statistical and machine learning models.",
-  "requiredSkills": ["Python", "Statistics & Probability", "SQL", "Pandas", "Scikit-Learn", "Data Visualization"],
-  "entryQualification": "B.Tech / B.Sc / BCA / Quantitative Degree",
-  "typicalRoles": ["Junior Data Scientist", "ML Engineer", "Data Analyst"],
-  "averageSalaryRange": "INR 8 - 22 LPA",
-  "growthOutlook": "Strong demand across fintech, healthcare, e-commerce, and SaaS.",
-  "relevantCertifications": ["Google Data Analytics", "AWS Certified Machine Learning"]
-}
-```
+**Optional query parameters:**
 
-### `GET /api/careers/compare?ids=1,2`
-Side-by-side comparison of two or more careers specified by comma-separated `ids`.
+| Parameter | Description |
+|---|---|
+| category | Filter by examination category |
+| q | Search examinations |
 
-**Response (`200 OK`):**
-```json
-{
-  "careers": [
-    {
-      "id": 1,
-      "title": "Data Scientist",
-      "domain": "Data & AI",
-      "requiredSkills": ["Python", "Statistics", "SQL", "Machine Learning"],
-      "estimatedPrepMonths": 8,
-      "averageSalaryRange": "INR 8 - 22 LPA",
-      "entryQualification": "B.Tech / B.Sc / Quantitative Degree",
-      "demandLevel": "HIGH"
-    },
-    {
-      "id": 2,
-      "title": "Full Stack Developer",
-      "domain": "Software Engineering",
-      "requiredSkills": ["HTML/CSS/JS", "React", "Java / Spring Boot", "SQL"],
-      "estimatedPrepMonths": 6,
-      "averageSalaryRange": "INR 6 - 18 LPA",
-      "entryQualification": "B.Tech / BCA / Portfolio-driven",
-      "demandLevel": "HIGH"
-    }
-  ]
-}
-```
+**Examples:**
+
+- `/api/exams`
+- `/api/exams?category=ENGINEERING`
+- `/api/exams?q=GATE`
+
+**Response:** Array of Exam objects.
+
+Each object contains:
+
+- id
+- code
+- name
+- category
+- overview
+- eligibility
+- educationalRequirements
+- examPattern
+- importantSubjects
+- selectionProcess
+- preparationResources
+- officialUrl
+
+### GET `/api/exams/{id}`
+
+Returns information about a specific examination.
+
+**Example:** `/api/exams/3`
+
+**Response:** Exam object containing the fields listed above.
 
 ---
 
-## 9. Personalized Career Roadmap Generator (`/api/roadmaps`)
+## 11. College Explorer APIs
 
-### `GET /api/roadmaps/{careerId}?level=beginner|experienced`
-Generate/fetch a structured learning roadmap for a career adapted to `beginner` or `experienced` learners.
+Base path: `/api/colleges`
 
-**Example Request:** `GET /api/roadmaps/1?level=beginner`
+### GET `/api/colleges`
 
-**Response (`200 OK`):**
+Returns available colleges and universities.
+
+**Optional query parameters:**
+
+| Parameter | Description |
+|---|---|
+| exam | Filter by accepted entrance examination |
+| course | Filter by course |
+| location | Filter by location |
+
+**Example:** `/api/colleges?location=Delhi`
+
+**Response:** Array of College objects.
+
+Each object contains:
+
+- id
+- name
+- location
+- coursesOffered
+- acceptedExams
+- admissionRequirements
+- approximateFees
+- placementHighlights
+- officialUrl
+
+### GET `/api/colleges/{id}`
+
+Returns details of a specific college.
+
+**Example:** `/api/colleges/1`
+
+**Response:** College object containing the fields listed above.
+
+---
+
+## 12. Personalized Career Roadmap APIs
+
+Base path: `/api/roadmaps`
+
+### GET `/api/roadmaps/{careerId}`
+
+Returns the learning roadmap for a selected career.
+
+**Authentication:** Optional.
+
+**Path parameter:**
+
+| Parameter | Description |
+|---|---|
+| careerId | ID of the selected career |
+
+**Query parameter:**
+
+| Parameter | Required | Default |
+|---|---|---|
+| level | No | beginner |
+
+**Example:** `/api/roadmaps/3?level=beginner`
+
+**Response: 200 OK**
+
 ```json
 {
-  "careerId": 1,
-  "careerTitle": "Data Scientist",
+  "roadmapId": 1,
+  "careerId": 3,
+  "careerTitle": "Backend Development",
   "level": "beginner",
-  "estimatedDuration": "6 - 9 Months",
-  "requiredSkills": ["Python", "Statistics", "SQL", "Data Analysis", "Machine Learning"],
+  "title": "Backend Development Roadmap",
+  "summary": "Roadmap summary",
+  "totalDuration": "6 Months",
+  "certifications": "Relevant certifications",
+  "careerOpportunities": "Backend Developer, Java Developer",
+  "personalized": false,
   "steps": [
     {
+      "id": 1,
       "stepOrder": 1,
-      "title": "Learn Python Programming",
-      "description": "Master variables, functions, OOP, NumPy, and Pandas.",
-      "estimatedWeeks": 4,
-      "suggestedResources": ["Python.org Official Docs", "CS50P"],
-      "practicalProject": "CLI Exploratory Data Analysis Script"
-    },
-    {
-      "stepOrder": 2,
-      "title": "Mathematics & Statistics",
-      "description": "Probability distributions, hypothesis testing, linear algebra basics.",
-      "estimatedWeeks": 4,
-      "suggestedResources": ["Khan Academy Statistics", "StatQuest"],
-      "practicalProject": "A/B Test Statistical Analyzer"
-    },
-    {
-      "stepOrder": 3,
-      "title": "SQL & Data Visualization",
-      "description": "Complex joins, window functions, Matplotlib/Seaborn dashboards.",
-      "estimatedWeeks": 4,
-      "suggestedResources": ["SQLBolt", "Kaggle Learn"],
-      "practicalProject": "E-commerce Sales Insights Notebook"
-    },
-    {
-      "stepOrder": 4,
-      "title": "Machine Learning & Portfolio",
-      "description": "Supervised/unsupervised models with Scikit-Learn, model evaluation, GitHub portfolio.",
-      "estimatedWeeks": 8,
-      "suggestedResources": ["Hands-On ML", "Kaggle Competitions"],
-      "practicalProject": "End-to-End Churn Prediction Web App"
+      "title": "Learn Java",
+      "description": "Learn Java fundamentals and OOP.",
+      "skillsCovered": "Java, OOP",
+      "suggestedResources": "Java documentation",
+      "practicalProjects": "Build a Java application",
+      "estimatedDuration": "4 Weeks",
+      "targetLevel": "Beginner",
+      "alreadyCovered": false
     }
-  ],
-  "certifications": ["IBM Data Science Professional Certificate", "TensorFlow Developer"],
-  "nextSteps": [
-    "Publish 3 documented projects on GitHub",
-    "Practice SQL + ML case-study interviews",
-    "Apply for Data Analyst / Junior Data Scientist roles"
   ]
 }
 ```
+
+The personalized field indicates whether the roadmap has been personalized using the authenticated user's profile.
 
 ---
 
-## 10. Career Switching & Alternative Pathways (`/api/switch`)
+## 13. Career Switching APIs
 
-### `GET /api/switch/options?fromProfession=`
-Discover transition pathways, transferable skills, skill gaps, and recommended target careers for working professionals looking to switch domains.
+Base path: `/api/switch`
 
-**Example Request:** `GET /api/switch/options?fromProfession=PSU%20Engineer`
+### GET `/api/switch/options`
 
-**Response (`200 OK`):**
-```json
-{
-  "fromProfession": "PSU Engineer",
-  "transferableSkills": [
-    "Analytical & Problem Solving",
-    "Systems Operations & Process Reliability",
-    "Project Management & Compliance",
-    "Technical Documentation"
-  ],
-  "transitionOptions": [
-    {
-      "targetCareerId": 3,
-      "targetCareerTitle": "Cloud & DevOps Engineer",
-      "transitionDifficulty": "MODERATE",
-      "estimatedTransitionMonths": 5,
-      "whyItFits": "Leverages systems reliability, infrastructure discipline, and engineering fundamentals.",
-      "skillGaps": ["Linux Administration", "Docker & Kubernetes", "AWS/GCP Cloud", "CI/CD Pipelines"],
-      "recommendedCertifications": ["AWS Certified Solutions Architect", "CKA"],
-      "roadmapUrl": "/api/roadmaps/3?level=experienced"
-    },
-    {
-      "targetCareerId": 6,
-      "targetCareerTitle": "Product / Engineering Management (MBA)",
-      "transitionDifficulty": "MODERATE",
-      "estimatedTransitionMonths": 6,
-      "whyItFits": "Values PSU operational leadership, stakeholder coordination, and domain maturity.",
-      "skillGaps": ["Product Strategy", "Financial Modeling", "Agile Delivery"],
-      "recommendedExams": ["CAT", "GMAT", "XAT (Executive / 1-Year MBA)"],
-      "roadmapUrl": "/api/roadmaps/6?level=experienced"
-    }
-  ]
-}
-```
+Returns career transition options.
+
+**Optional query parameter:**
+
+| Parameter | Description |
+|---|---|
+| fromProfession | Filter options by current profession |
+
+**Example:** `/api/switch/options?fromProfession=Software%20Developer`
+
+**Authentication:** Not required.
+
+**Response:** Array of CareerSwitchOptionResponse objects.
+
+Each object contains:
+
+- id
+- fromProfession
+- fromBackground
+- toCareerId
+- toCareerTitle
+- transferableSkills
+- skillsToAcquire
+- transitionStrategy
+- estimatedDuration
+- roadmapId
+- targetCareer
+
+---
+
+## 14. Error Handling
+
+The backend uses HTTP status codes to communicate request results.
+
+Common status codes:
+
+| Status | Meaning |
+|---|---|
+| 200 | Request successful |
+| 201 | Resource created successfully |
+| 400 | Invalid request or validation error |
+| 401 | Authentication required or invalid credentials |
+| 403 | Access forbidden |
+| 404 | Requested resource not found |
+| 500 | Internal server error |
+
+The exact error response body depends on the exception handler.
+
+---
+
+## 15. Important Implementation Notes
+
+1. Authentication uses JWT tokens.
+2. Passwords are stored as BCrypt hashes.
+3. The application uses stateless session management.
+4. Profile and opportunity APIs require authentication.
+5. Roadmap APIs support both authenticated and unauthenticated requests.
+6. Interests and skills are represented as strings, not JSON arrays.
+7. Career comparison returns a JSON array.
+8. Pathway APIs return structured node, edge and linked-entity information.
+9. The database uses H2 in MySQL compatibility mode.
+10. The application backend is built using Java and Spring Boot.
